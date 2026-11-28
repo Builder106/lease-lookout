@@ -49,30 +49,29 @@ describe('Landing page components', () => {
     expect(html).toContain('LeaseLookout home');
     expect(html).toContain('href="/walkthrough"');
     expect(html).toContain('How it works');
-    expect(html).toContain('Examples');
-    expect(html).toContain('What we check');
+    expect(html).toContain('Lease checks');
+    expect(html).toContain('Privacy');
     expect(html).toContain('Sign in');
-    expect(html).toContain('Get an invite');
+    expect(html).toContain('Start a record');
   });
 
   it('renders SiteFooter with copyright and links', () => {
     const html = renderToStaticMarkup(<SiteFooter />);
-    expect(html).toContain('Not legal advice.');
+    expect(html).toContain('does not provide legal advice');
     expect(html).toContain('Privacy policy');
-    expect(html).toContain('CT statutes (§47a)');
-    expect(html).toContain('Source code (AGPL)');
-    expect(html).toContain('Get an invite');
+    expect(html).toContain('Connecticut statutes');
+    expect(html).toContain('Source code');
+    expect(html).toContain('Lease scanner access');
   });
 
   it('renders complete Landing page sections', () => {
     const html = renderToStaticMarkup(<Landing />);
-    expect(html).toContain('Get your deposit');
-    expect(html).toContain('Start your move-in walkthrough');
-    expect(html).toContain('Landlords have enterprise software.');
-    expect(html).toContain('Move in to money back. No legalese.');
-    expect(html).toContain('Real clauses from real CT leases.');
-    expect(html).toContain('What we check for.');
-    expect(html).toContain('Your lease is yours.');
-    expect(html).toContain('Built first for renters around Wesleyan.');
+    expect(html).toContain('Before you unpack, make a record.');
+    expect(html).toContain('Start the move-in walkthrough');
+    expect(html).toContain('Your lease and your photos should tell the same story.');
+    expect(html).toContain('You only get one look at an empty apartment.');
+    expect(html).toContain('Read the part that affects you.');
+    expect(html).toContain('Your record is yours.');
+    expect(html).toContain('Start before the boxes show up.');
   });
 });

@@ -4,6 +4,10 @@
 > things happen — retrospectives need this raw material to land.
 > Reverse-chronological; one paragraph max per entry.
 
+## 2026-11-28: The landing page follows the evidence #decision
+
+The public homepage now starts with the move-in record instead of a broad promise to recover a deposit. Its main visual connects a lease, a dated room record, and a later deduction, using one Blender still and one Glaxnimate-drawn evidence chain. The page keeps the black, white, and Lookout Pink palette but drops the wall of equal feature cards, oversized deadline statistics, and demand-letter promise. The public walkthrough is the main action; the Connecticut lease scanner remains invite-only. Copy now describes what a renter can do today in ordinary language.
+
 ## 2026-11-27: Keep deduction-letter review private by default #decision
 
 The walkthrough now cleans a landlord's deduction letter in the browser before comparison. It masks contact details, account numbers, and common street-address formats, then gives the tenant an editable preview so they can remove anything left behind. Only the cleaned letter and saved condition descriptions go to Gemini for the charge-by-charge comparison. Original letters and photos stay in the browser. The comparison reports evidence already recorded, missing from the record, or unclear. It does not decide legal responsibility or replace the statute-cited deadline.

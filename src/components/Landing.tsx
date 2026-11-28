@@ -1,71 +1,57 @@
 import {
   ArrowRight,
-  Ban,
   CalendarClock,
   Camera,
   FileSearch,
-  KeyRound,
   Lock,
-  Mail,
-  Receipt,
-  Scale,
-  ShieldAlert,
-  Upload,
+  NotebookPen,
+  ReceiptText,
   type LucideIcon,
 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { Wordmark } from '@/components/BrandMark';
-import { CountUp } from '@/components/CountUp';
-import { MiddletownFlag } from '@/components/MiddletownFlag';
-import { HeroLease } from '@/components/HeroLease';
 import { InviteForm } from '@/components/InviteForm';
 import { SeverityPill } from '@/components/SeverityPill';
 import type { Severity } from '@/lib/report-types';
 
-// "/#…" (not "#…") so the header and footer also work from /privacy.
 const NAV = [
   { href: '/walkthrough', label: 'Move-in walkthrough' },
   { href: '/#how', label: 'How it works' },
-  { href: '/#examples', label: 'Examples' },
-  { href: '/#checks', label: 'What we check' },
+  { href: '/#examples', label: 'Lease checks' },
+  { href: '/#privacy', label: 'Privacy' },
 ];
 
 const SOURCE_URL = 'https://github.com/Builder106/lease-lookout';
 
-const STEPS: { Icon: LucideIcon; title: string; body: string; status: string; href?: string }[] = [
+const STEPS: { Icon: LucideIcon; title: string; body: string }[] = [
   {
     Icon: Camera,
-    title: 'Record move-in',
-    body: 'Walk through room by room and pin a dated photo of existing damage to each one.',
-    status: 'Live, no account needed',
-    href: '/walkthrough',
+    title: 'Walk through the apartment',
+    body: 'Take a photo of each room before your things cover it up.',
   },
   {
-    Icon: Upload,
-    title: 'Check your lease',
-    body: 'Upload the PDF and see which clauses may be illegal, each with the statute.',
-    status: 'Live for Connecticut',
+    Icon: NotebookPen,
+    title: 'Add a note when a photo is not enough',
+    body: 'Write down things like a loose handle, a stain, or a broken lock.',
   },
   {
     Icon: CalendarClock,
-    title: 'Track the deadline',
-    body: 'At move-out, see the date your landlord must return your deposit by.',
-    status: 'In development',
+    title: 'Keep the dates',
+    body: 'See the deposit-return date LeaseLookout tracks for your state.',
   },
   {
-    Icon: Mail,
-    title: 'Ask for it back',
-    body: "If it doesn't come back, send a demand letter that cites the law.",
-    status: 'In development',
+    Icon: ReceiptText,
+    title: 'Check a deduction against your record',
+    body: 'Paste a cleaned copy of the letter and compare its charges with the rooms you saved.',
   },
 ];
 
 const EXAMPLES: { severity: Severity; title: string; quote: string; statute: string }[] = [
   {
     severity: 'illegal',
-    title: 'Landlord exculpation / hold-harmless',
+    title: 'Landlord exculpation and hold-harmless language',
     quote: '…hold the Landlord harmless and indemnify the Landlord against any and all claims…',
     statute: 'Conn. Gen. Stat. § 47a-4(a)(3)',
   },
@@ -83,47 +69,12 @@ const EXAMPLES: { severity: Severity; title: string; quote: string; statute: str
   },
 ];
 
-const CHECKS: { Icon: LucideIcon; title: string; desc: string; cite: string }[] = [
-  {
-    Icon: Receipt,
-    title: 'Security deposits',
-    desc: 'Caps, interest, and the return window after you move out.',
-    cite: '§ 47a-21',
-  },
-  {
-    Icon: Ban,
-    title: 'Illegal fees & charges',
-    desc: 'Late fees before the grace period and disguised non-refundable fees.',
-    cite: '§ 47a-4 · 15a',
-  },
-  {
-    Icon: KeyRound,
-    title: 'Entry & privacy',
-    desc: 'Landlord entry without reasonable notice or at unreasonable hours.',
-    cite: '§ 47a-16',
-  },
-  {
-    Icon: ShieldAlert,
-    title: 'Self-help eviction',
-    desc: 'Lockouts or utility shutoffs in place of a court process.',
-    cite: '§ 47a-4(a)',
-  },
-  {
-    Icon: Scale,
-    title: 'Waiving your rights',
-    desc: 'Clauses that sign away protections the statute guarantees.',
-    cite: '§ 47a-4',
-  },
-  {
-    Icon: FileSearch,
-    title: 'Repairs & habitability',
-    desc: 'Shifting the duty to keep the unit livable onto the tenant.',
-    cite: '§ 47a-7',
-  },
+const CHECKS = [
+  ['Security deposits', 'Caps, interest, and the return window after move-out.'],
+  ['Fees and charges', 'Early late fees and disguised non-refundable charges.'],
+  ['Entry and privacy', 'Landlord entry without reasonable notice.'],
+  ['Repairs', "Clauses that move the landlord's basic repair duties onto the tenant."],
 ];
-
-const ICON_BOX =
-  'inline-flex border-2 border-border bg-accent p-2 text-primary transition-transform duration-300 group-hover:-translate-y-0.5';
 
 export function Landing() {
   return (
@@ -131,11 +82,9 @@ export function Landing() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <StatBand />
-        <Problem />
+        <ProofChain />
         <HowItWorks />
-        <Examples />
-        <WhatWeCheck />
+        <LeaseChecks />
         <Privacy />
         <FinalCta />
       </main>
@@ -146,30 +95,37 @@ export function Landing() {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="LeaseLookout home">
+    <header className="sticky top-0 z-40 border-b-2 border-border bg-background/95">
+      <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-2 sm:px-8">
+        <Link href="/" aria-label="LeaseLookout home" className="inline-flex min-h-11 items-center">
           <Wordmark />
         </Link>
-        <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="transition-colors hover:text-foreground">
-              {n.label}
-            </Link>
-          ))}
+        <nav aria-label="Main navigation" className="hidden md:block">
+          <ul className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
+            {NAV.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
         <div className="flex items-center gap-4">
           <Link
             href="/login"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             Sign in
           </Link>
           <Link
-            href="/#access"
-            className="hidden border-2 border-border bg-secondary px-3.5 py-1.5 font-display text-[0.8125rem] uppercase tracking-[0.01em] text-secondary-foreground shadow-[3px_3px_0_var(--primary)] transition-transform hover:-translate-x-px hover:-translate-y-px sm:inline-flex"
+            href="/walkthrough"
+            className="landing-button landing-button-dark hidden sm:inline-flex"
           >
-            Get an invite
+            Start a record
           </Link>
         </div>
       </div>
@@ -179,134 +135,47 @@ export function SiteHeader() {
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.04fr_1fr] lg:gap-14">
-      <div className="ll-rise">
-        <h1 className="font-display text-[clamp(2.6rem,5.6vw,4rem)] uppercase leading-[0.95] tracking-[-0.025em]">
-          Get your deposit <span className="zine-highlight">back</span>.
-        </h1>
-        <p className="mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted-foreground">
-          Record the apartment when you move in, know your landlord&apos;s legal deadline when you
-          move out, and ask for your money with the statute in hand.
-        </p>
-        <p className="mt-7 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-          CT: 21 days <span className="text-secondary">{'//'}</span> MA: 30 days{' '}
-          <span className="text-secondary">{'//'}</span> every step cited
-        </p>
-        <Link
-          href="/walkthrough"
-          className="ll-shadow-sm mt-8 inline-flex items-center gap-2 border-2 border-border bg-primary px-5 py-3 font-display uppercase tracking-[0.01em] text-primary-foreground transition-transform hover:-translate-x-px hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          Start your move-in walkthrough
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-        <p className="mt-3 text-sm text-muted-foreground">
-          No account, and it works without Wi-Fi in browsers that can run AI on the device.
-        </p>
-        <div id="access" className="mt-8 scroll-mt-20">
-          <InviteForm />
-          <p className="mt-3 text-sm text-muted-foreground">
-            No card, no spam. Just an invite when your spot opens. Or{' '}
-            <a
-              href="#how"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              see how it works
+    <section className="landing-hero border-b-2 border-border">
+      <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:py-16">
+        <div className="max-w-[39rem]">
+          <h1 className="text-balance text-[clamp(3rem,7vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.055em]">
+            Before you unpack, make a record.
+          </h1>
+          <p className="mt-6 max-w-[35rem] text-pretty text-[clamp(1rem,1.5vw,1.2rem)] leading-[1.6] text-muted-foreground">
+            Take photos room by room. Write down what is already damaged. Keep the dates in case
+            your deposit comes up later.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/walkthrough" className="landing-button landing-button-pink">
+              Start the move-in walkthrough
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <a href="#how" className="landing-button landing-button-paper">
+              See how it works
             </a>
-            .
-          </p>
-        </div>
-      </div>
-      <HeroLease />
-    </section>
-  );
-}
-
-function StatBand() {
-  const stats = [
-    { n: '21', label: 'days a Connecticut landlord has to return your deposit', count: true },
-    { n: '30', label: 'days in Massachusetts, with a sworn list of any damages', count: true },
-    { n: '100%', label: 'of flags cite primary law', count: true },
-  ];
-  return (
-    <section className="border-y-2 border-border bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-primary-foreground/70">
-          {'// '}What LeaseLookout covers
-        </p>
-        <dl className="mt-6 grid gap-8 sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="tabular font-display text-[3.25rem] uppercase leading-none tracking-[-0.02em]">
-                {s.count ? <CountUp value={s.n} /> : s.n}
-              </dt>
-              <dd className="mt-2 text-[0.9375rem] text-primary-foreground/80">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
-function Problem() {
-  return (
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="max-w-2xl">
-          <h2 className="font-display text-[clamp(1.85rem,3.6vw,2.6rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-            Landlords have enterprise software. You have a 50-page PDF and a pen.
-          </h2>
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
-            Property managers run Yardi and AppFolio to optimize their side. Renters get a dense
-            contract, and when the deposit doesn&apos;t come back, a lawyer costs more than the
-            deposit. LeaseLookout is the counterweight: it keeps your records, tracks the deadline,
-            and cites the law for you.
-          </p>
-        </div>
-
-        <figure className="ll-rise relative mt-12 w-full">
-          <Image
-            src="/hero-asymmetry-graphite.png"
-            alt="A single upright lease facing off across a gap against a towering stack of landlord enterprise software"
-            width={1500}
-            height={1035}
-            className="h-auto w-full select-none"
-          />
-
-          {/* labels — absolutely placed over each element, theme-aware (md+) */}
-          <div className="pointer-events-none absolute inset-0 hidden font-mono text-[0.6rem] uppercase leading-tight tracking-[0.1em] md:block lg:text-[0.7rem]">
-            {/* the renter's side */}
-            <div className="absolute left-0 top-[40%] w-[23%] text-right">
-              <span className="inline-block border-2 border-border bg-card px-2 py-1 font-bold text-foreground shadow-[3px_3px_0_var(--shadow-color)]">
-                Your 50-page lease →
-              </span>
-              <span className="mt-1.5 block text-muted-foreground">a dense PDF and a deadline</span>
-            </div>
-
-            {/* the landlord's side */}
-            <div className="absolute left-[76%] top-[34%] w-[23%]">
-              <span className="inline-block border-2 border-border bg-secondary px-2 py-1 font-bold text-secondary-foreground shadow-[3px_3px_0_var(--shadow-color)]">
-                ← Enterprise software
-              </span>
-              <span className="mt-1.5 block text-muted-foreground">
-                Yardi and AppFolio, on their side
-              </span>
-            </div>
-
-            {/* the standoff */}
-            <span className="absolute left-1/2 top-[14%] -translate-x-1/2 -rotate-6 border-2 border-border bg-card px-3 py-1 font-display text-xl tracking-normal text-foreground shadow-[3px_3px_0_var(--shadow-color)]">
-              vs.
-            </span>
           </div>
+          <p className="mt-4 text-sm text-muted-foreground">No account needed.</p>
 
-          {/* compact legend on small screens */}
-          <figcaption className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted-foreground md:hidden">
-            <span className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 border-2 border-border bg-card" /> Your lease
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 bg-secondary" /> Enterprise software
-            </span>
+          <div id="access" className="mt-10 scroll-mt-24 border-t-2 border-border pt-6">
+            <p className="mb-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Need to check a Connecticut lease? The lease scanner is still invite-only.
+            </p>
+            <InviteForm />
+          </div>
+        </div>
+
+        <figure className="landing-render">
+          <Image
+            src="/landing-evidence.png"
+            alt="A lease, a dated move-in record, and a deduction sheet connected by pink evidence pins"
+            width={1400}
+            height={1050}
+            priority
+            sizes="(max-width: 1023px) 100vw, 55vw"
+            className="block h-auto w-full"
+          />
+          <figcaption className="border-t-2 border-border bg-card px-4 py-3 text-sm text-muted-foreground">
+            Your lease explains the agreement. Your record shows what was already there.
           </figcaption>
         </figure>
       </div>
@@ -314,108 +183,221 @@ function Problem() {
   );
 }
 
-function HowItWorks() {
+function ProofChain() {
   return (
-    <section id="how" className="border-b border-border">
+    <section className="border-b-2 border-border bg-secondary text-secondary-foreground">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.4rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-          Move in to money back. No legalese.
-        </h2>
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="group ll-card border-2 border-border bg-card p-6">
-              <div className="flex items-center justify-between">
-                <span className={ICON_BOX}>
-                  <s.Icon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <span className="font-mono text-[0.75rem] text-muted-foreground">0{i + 1}</span>
-              </div>
-              <h3 className="mt-4 font-display text-lg uppercase tracking-[-0.01em]">
-                {s.href ? (
-                  <Link href={s.href} className="underline-offset-4 hover:underline">
-                    {s.title}
-                  </Link>
-                ) : (
-                  s.title
-                )}
-              </h3>
-              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted-foreground">
-                {s.body}
-              </p>
-              <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground">
-                {s.status}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Examples() {
-  return (
-    <section id="examples" className="border-b border-border">
-      <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-        <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.4rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-          Real clauses from real CT leases.
-        </h2>
-        <p className="mt-3 text-[0.9375rem] text-muted-foreground">
-          A taste of what LeaseLookout surfaces. Every flag cites the actual statute.
-        </p>
-        <div className="mt-8 space-y-5">
-          {EXAMPLES.map((e) => (
-            <article key={e.title} className="ll-card border-2 border-border bg-card p-5 sm:p-6">
-              <SeverityPill severity={e.severity} />
-              <h3 className="mt-4 font-serif text-[1.3rem] leading-[1.2]">{e.title}</h3>
-              <blockquote className="mt-3 border-2 border-border bg-accent px-3.5 py-2.5 font-serif text-[1.0625rem] leading-[1.5]">
-                {e.quote}
-              </blockquote>
-              <a
-                href="https://www.cga.ct.gov/current/pub/chap_830.htm"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-4 inline-block border-2 border-border bg-sev-info-tint px-2.5 py-1 font-mono text-[0.75rem] font-medium text-foreground"
-              >
-                {'// '}
-                {e.statute}
-              </a>
-            </article>
-          ))}
+        <div className="grid items-end gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 className="text-balance text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+              Your lease and your photos should tell the same story.
+            </h2>
+            <p className="mt-5 max-w-xl text-pretty leading-relaxed text-secondary-foreground/70">
+              LeaseLookout keeps the clause, the room, and the later charge close enough to compare.
+            </p>
+          </div>
+          <EvidenceChain />
         </div>
       </div>
     </section>
   );
 }
 
-function WhatWeCheck() {
+function EvidenceChain() {
   return (
-    <section id="checks" className="border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.4rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-          What we check for.
-        </h2>
-        <p className="mt-3 max-w-2xl text-[0.9375rem] text-muted-foreground">
-          The ruleset is curated from the Connecticut General Statutes and grows as we add rules.
-          Connecticut leases only, for now.
-        </p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CHECKS.map((c) => (
-            <div key={c.title} className="group ll-card border-2 border-border bg-card p-5">
-              <span className={ICON_BOX}>
-                <c.Icon className="h-5 w-5" strokeWidth={1.75} />
-              </span>
-              <h3 className="mt-3.5 font-display text-base uppercase tracking-[-0.01em]">
-                {c.title}
-              </h3>
-              <p className="mt-1.5 text-[0.875rem] leading-relaxed text-muted-foreground">
-                {c.desc}
-              </p>
-              <p className="mt-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground transition-colors group-hover:text-secondary">
-                CT · {c.cite}
-              </p>
-            </div>
-          ))}
+    <svg
+      viewBox="0 0 960 220"
+      role="img"
+      aria-labelledby="evidence-chain-title evidence-chain-description"
+      className="evidence-chain block h-auto w-full"
+    >
+      <title id="evidence-chain-title">
+        A lease clause connected to a move-in record and a deduction check
+      </title>
+      <desc id="evidence-chain-description">
+        Three paper tabs connected by a pink evidence line.
+      </desc>
+      <path
+        className="evidence-chain-line"
+        d="M140 110 C250 110 260 110 360 110 S560 110 660 110 S760 110 820 110"
+        fill="none"
+        stroke="var(--primary)"
+        strokeWidth="12"
+        strokeLinecap="square"
+      />
+      <g className="evidence-chain-card evidence-chain-card-one">
+        <rect
+          x="24"
+          y="34"
+          width="230"
+          height="150"
+          fill="var(--card)"
+          stroke="var(--border)"
+          strokeWidth="4"
+        />
+        <rect x="24" y="34" width="230" height="35" fill="var(--foreground)" />
+        <text x="42" y="59" fill="var(--background)" fontSize="18" fontWeight="700">
+          LEASE
+        </text>
+        <path
+          d="M44 94 H202 M44 116 H190 M44 138 H210"
+          fill="none"
+          stroke="var(--muted-foreground)"
+          strokeWidth="7"
+        />
+      </g>
+      <g className="evidence-chain-card evidence-chain-card-two">
+        <rect
+          x="365"
+          y="18"
+          width="230"
+          height="184"
+          fill="var(--card)"
+          stroke="var(--border)"
+          strokeWidth="4"
+        />
+        <rect x="365" y="18" width="230" height="35" fill="var(--primary)" />
+        <text x="383" y="43" fill="#0e0e0e" fontSize="18" fontWeight="700">
+          MOVE-IN RECORD
+        </text>
+        <rect
+          x="388"
+          y="77"
+          width="184"
+          height="82"
+          fill="var(--accent)"
+          stroke="var(--border)"
+          strokeWidth="3"
+        />
+        <path
+          d="M405 139 V98 H442 V119 H475 V92 H553 V139 Z"
+          fill="none"
+          stroke="var(--border)"
+          strokeWidth="4"
+        />
+        <text x="388" y="183" fill="var(--muted-foreground)" fontFamily="monospace" fontSize="15">
+          DATED + SAVED
+        </text>
+      </g>
+      <g className="evidence-chain-card evidence-chain-card-three">
+        <rect
+          x="706"
+          y="34"
+          width="230"
+          height="150"
+          fill="var(--card)"
+          stroke="var(--border)"
+          strokeWidth="4"
+        />
+        <rect x="706" y="34" width="230" height="35" fill="var(--foreground)" />
+        <text x="724" y="59" fill="var(--background)" fontSize="18" fontWeight="700">
+          DEDUCTION
+        </text>
+        <path
+          d="M726 96 H884 M726 121 H864"
+          fill="none"
+          stroke="var(--muted-foreground)"
+          strokeWidth="7"
+        />
+        <rect
+          x="746"
+          y="143"
+          width="150"
+          height="26"
+          fill="var(--primary)"
+          stroke="var(--border)"
+          strokeWidth="3"
+        />
+        <text x="760" y="162" fill="#0e0e0e" fontSize="14" fontWeight="700">
+          CHECK RECORD
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function HowItWorks() {
+  return (
+    <section id="how" className="border-b-2 border-border">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-balance text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+              You only get one look at an empty apartment.
+            </h2>
+            <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
+              The walkthrough helps you save what you can see now, while the rooms are still clear.
+            </p>
+          </div>
+          <ol className="landing-steps">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="landing-step">
+                <span className="landing-step-number" aria-hidden>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <step.Icon className="landing-step-icon" strokeWidth={1.75} aria-hidden />
+                <div>
+                  <h3 className="text-balance text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-pretty leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LeaseChecks() {
+  return (
+    <section id="examples" className="border-b-2 border-border bg-accent">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+          <div>
+            <FileSearch className="h-10 w-10 text-primary" strokeWidth={1.75} aria-hidden />
+            <h2 className="mt-6 text-balance text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+              Read the part that affects you.
+            </h2>
+            <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
+              LeaseLookout puts the clause next to the Connecticut rule it relates to, so you can
+              read the source yourself.
+            </p>
+            <dl className="mt-10 border-y-2 border-border">
+              {CHECKS.map(([title, description]) => (
+                <div key={title} className="grid gap-1 border-b border-border py-4 last:border-b-0">
+                  <dt className="font-bold">{title}</dt>
+                  <dd className="text-sm leading-relaxed text-muted-foreground">{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="space-y-4">
+            {EXAMPLES.map((example) => (
+              <article key={example.title} className="landing-clause">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <h3 className="max-w-xl text-xl font-bold tracking-[-0.02em]">{example.title}</h3>
+                  <SeverityPill severity={example.severity} />
+                </div>
+                <blockquote className="mt-5 border-y-2 border-border py-4 text-[1.05rem] leading-relaxed">
+                  {example.quote}
+                </blockquote>
+                <a
+                  href="https://www.cga.ct.gov/current/pub/chap_830.htm"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-4 inline-flex min-h-11 items-center font-mono text-sm font-medium underline decoration-2 underline-offset-4 hover:text-primary"
+                >
+                  {example.statute}
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -424,33 +406,31 @@ function WhatWeCheck() {
 
 function Privacy() {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
+    <section id="privacy" className="border-b-2 border-border">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2 className="font-display text-[clamp(1.7rem,3.2vw,2.4rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-            Your lease is yours.
+          <Lock className="h-10 w-10 text-primary" strokeWidth={1.75} aria-hidden />
+          <h2 className="mt-6 text-balance text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+            Your record is yours.
           </h2>
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
-            We don&apos;t sell your lease, share it, or train models on it. Each analysis is tied to
-            your account, and only you can see your leases and their flags. The code and the rules
-            are open source, so anyone can check our work.
+          <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
+            When you compare a deduction, LeaseLookout shows you the cleaned text before it is sent.
+            Your original letter and photos stay in your browser.
           </p>
         </div>
-        <div className="lg:pt-6">
-          <div className="ll-shadow border-2 border-border bg-card p-6">
-            <div className="flex items-center gap-2 text-primary">
-              <Lock className="h-4 w-4" strokeWidth={2} />
-              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em]">
-                Not legal advice
-              </span>
-            </div>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
-              Every flag cites the Connecticut statute, so you can read the law yourself instead of
-              trusting us. LeaseLookout isn&apos;t a lawyer. For a specific situation, talk to a
-              tenant-rights attorney or legal-aid clinic.
-            </p>
-          </div>
-        </div>
+        <aside className="landing-note" aria-label="Legal information">
+          <h3 className="text-xl font-bold">LeaseLookout is not a lawyer.</h3>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            The lease scanner links each flag to a Connecticut statute. Read the source and talk to
+            a tenant-rights attorney or legal-aid clinic about your situation.
+          </p>
+          <Link
+            href="/privacy"
+            className="mt-6 inline-flex min-h-11 items-center font-medium underline decoration-2 underline-offset-4 hover:text-primary"
+          >
+            Read the privacy policy
+          </Link>
+        </aside>
       </div>
     </section>
   );
@@ -458,19 +438,20 @@ function Privacy() {
 
 function FinalCta() {
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8">
-        <MiddletownFlag className="mx-auto mb-7 w-[min(20rem,82%)]" />
-        <h2 className="font-display text-[clamp(1.85rem,3.6vw,2.6rem)] uppercase leading-[0.98] tracking-[-0.02em]">
-          Built first for renters around Wesleyan.
-        </h2>
-        <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
-          Moving in or out somewhere in Connecticut? Get an invite and keep your deposit with the
-          statute in hand.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <InviteForm />
+    <section className="border-b-2 border-border bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1fr_auto]">
+        <div>
+          <h2 className="text-balance text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold leading-[0.94] tracking-[-0.045em]">
+            Start before the boxes show up.
+          </h2>
+          <p className="mt-4 max-w-xl text-pretty leading-relaxed text-primary-foreground/75">
+            Begin with one room. Finish the rest when you have time.
+          </p>
         </div>
+        <Link href="/walkthrough" className="landing-button landing-button-dark">
+          Start the walkthrough
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
       </div>
     </section>
   );
@@ -483,16 +464,16 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Wordmark />
-            <p className="mt-3 max-w-[16rem] text-[0.8125rem] leading-relaxed text-muted-foreground">
-              Helping renters get their deposits back, cited to the law. Open source.
+            <p className="mt-3 max-w-[17rem] text-sm leading-relaxed text-muted-foreground">
+              Keep a record of the apartment you moved into and the lease you signed.
             </p>
           </div>
           <FooterCol
             title="Product"
             links={[
+              { href: '/walkthrough', label: 'Move-in walkthrough' },
               { href: '/#how', label: 'How it works' },
-              { href: '/#examples', label: 'Examples' },
-              { href: '/#checks', label: 'What we check' },
+              { href: '/#examples', label: 'Lease checks' },
               { href: '/login', label: 'Sign in' },
             ]}
           />
@@ -502,18 +483,14 @@ export function SiteFooter() {
               { href: '/privacy', label: 'Privacy policy' },
               {
                 href: 'https://www.cga.ct.gov/current/pub/chap_830.htm',
-                label: 'CT statutes (§47a)',
+                label: 'Connecticut statutes',
               },
-              { href: SOURCE_URL, label: 'Source code (AGPL)' },
+              { href: SOURCE_URL, label: 'Source code' },
             ]}
           />
           <div>
-            <h3 className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-              Get an invite
-            </h3>
-            <p className="mt-3 text-[0.8125rem] text-muted-foreground">
-              Invite-only while in beta.
-            </p>
+            <h3 className="font-bold">Lease scanner access</h3>
+            <p className="mt-3 text-sm text-muted-foreground">Invite-only while in beta.</p>
             <div className="mt-3">
               <InviteForm />
             </div>
@@ -521,13 +498,12 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t-2 border-border pt-6">
-          <p className="max-w-3xl text-[0.75rem] leading-relaxed text-muted-foreground">
-            <span className="font-medium text-foreground/80">Not legal advice.</span> LeaseLookout
-            is not a law firm and does not provide legal advice; its analysis is not a substitute
-            for a licensed attorney. For a specific situation, contact a tenant-rights attorney or
-            legal-aid clinic. Connecticut leases only, for now. Invite-only beta.
+          <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+            LeaseLookout is not a law firm and does not provide legal advice. For a specific
+            situation, contact a tenant-rights attorney or legal-aid clinic. Connecticut lease
+            checks only, for now.
           </p>
-          <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="mt-4 font-mono text-xs text-muted-foreground">
             © {new Date().getFullYear()} LeaseLookout
           </p>
         </div>
@@ -539,27 +515,21 @@ export function SiteFooter() {
 function FooterCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h3 className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-        {title}
-      </h3>
-      <ul className="mt-3 space-y-2 text-[0.875rem]">
-        {links.map((l) => {
-          const isAnchor = l.href.startsWith('#');
-          const isExternal = l.href.startsWith('http');
-          const className = 'text-muted-foreground transition-colors hover:text-foreground';
+      <h3 className="font-bold">{title}</h3>
+      <ul className="mt-3 space-y-2 text-sm">
+        {links.map((link) => {
+          const isExternal = link.href.startsWith('http');
+          const className =
+            'inline-flex min-h-8 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline';
           return (
-            <li key={l.href + l.label}>
+            <li key={link.href + link.label}>
               {isExternal ? (
-                <a href={l.href} target="_blank" rel="noreferrer noopener" className={className}>
-                  {l.label}
-                </a>
-              ) : isAnchor ? (
-                <a href={l.href} className={className}>
-                  {l.label}
+                <a href={link.href} target="_blank" rel="noreferrer noopener" className={className}>
+                  {link.label}
                 </a>
               ) : (
-                <Link href={l.href} className={className}>
-                  {l.label}
+                <Link href={link.href} className={className}>
+                  {link.label}
                 </Link>
               )}
             </li>

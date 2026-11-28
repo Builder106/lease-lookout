@@ -1,6 +1,19 @@
 # LeaseLookout design: the floor plan
 
-Planning notes for the move-in walkthrough redesign. Scope for #BuildHybridAI (due 2026-11-30, 5 pm ET): `/walkthrough` becomes the floor plan, and the landing page links into it. The rest of the site keeps its current look until after the submission.
+Planning notes for the move-in walkthrough and the public landing page. Scope for #BuildHybridAI (due 2026-11-30, 5 pm ET): `/walkthrough` becomes the floor plan, and the landing page explains how a lease, a move-in record, and a later deduction connect.
+
+## Landing page extension
+
+The landing page is a renter's working file. A lease sheet, a dated move-in record, and a deduction sheet share one pink evidence thread. The page follows that order instead of presenting the product as a collection of legal-tech features.
+
+- **Opening promise:** "Before you unpack, make a record."
+- **Primary action:** the public move-in walkthrough, with no account required.
+- **Secondary action:** invite-only Connecticut lease scanning.
+- **Signature image:** a Blender still of the three connected records.
+- **Signature motion:** a Glaxnimate-drawn evidence chain that settles from lease to photo to deduction. The static state carries the same meaning when motion is reduced.
+- **Copy rule:** use ordinary renter language. Describe what someone can do today and avoid promises about demand letters or legal outcomes.
+
+Pink marks the renter's proof. Black marks the lease or landlord's claim. The homepage keeps the hard lines and paper texture, but it no longer gives every section the same boxed-card treatment.
 
 ## Brand
 
