@@ -607,12 +607,74 @@ def build_bedroom():
     ]
 
 
+def lwall(name, x0, y0, x1, y1, gaps=(), h=1.0):
+    """Low cutaway wall along X or Y with door gaps (start, end) in meters."""
+    horizontal = abs(y1 - y0) < abs(x1 - x0)
+    a, b = (x0, x1) if horizontal else (y0, y1)
+    cur, spans = a, []
+    for g0, g1 in sorted(gaps):
+        spans.append((cur, g0))
+        cur = g1
+    spans.append((cur, b))
+    t = WALL_T / 2
+    for i, (u, v) in enumerate(spans):
+        if v - u < 0.01:
+            continue
+        if horizontal:
+            box(f"{name}_{i}", u, y0 - t, 0, v, y0 + t, h, "wall")
+            box(f"{name}_{i}_cap", u, y0 - t, h, v, y0 + t, h + 0.03, "mark_ink", shadow=False)
+        else:
+            box(f"{name}_{i}", x0 - t, u, 0, x0 + t, v, h, "wall")
+            box(f"{name}_{i}_cap", x0 - t, u, h, x0 + t, v, h + 0.03, "mark_ink", shadow=False)
+
+
+def build_floor():
+    """Cutaway plan of the whole unit, seen from above at an angle. Rooms are
+    floors in their own material; walls are cut low so every room reads."""
+    rooms = {  # name: (x0, y0, x1, y1, floor material)
+        "parlor": (0.0, 2.0, 5.0, 6.8, "floor"),
+        "kitchen": (0.0, -1.6, 5.0, 2.0, "linoleum"),
+        "hall": (5.0, -1.6, 6.3, 6.8, "floor"),
+        "bedroom": (6.3, 2.4, 9.7, 6.8, "floor"),
+        "bathroom": (6.3, -1.6, 8.7, 2.4, "tile_floor"),
+        "closet": (8.7, -1.6, 9.7, 2.4, "floor"),
+    }
+    anchors = []
+    for name, (x0, y0, x1, y1, m) in rooms.items():
+        box(f"floor_{name}", x0, y0, -0.05, x1, y1, 0.0, m, shadow=False)
+        if name != "closet":
+            anchors.append(anchor(f"room-{name}", ((x0 + x1) / 2, (y0 + y1) / 2, 0.02), name, name, kind="room"))
+    lwall("outer_back", -0.07, -1.6, 9.77, -1.6, h=0.25)
+    lwall("outer_front", -0.07, 6.8, 9.77, 6.8, gaps=[(5.2, 6.1)])
+    lwall("outer_left", 0.0, -1.6, 0.0, 6.8, h=0.25)
+    lwall("outer_right", 9.7, -1.6, 9.7, 6.8)
+    lwall("w_parlor_kitchen", 0.0, 2.0, 5.0, 2.0, gaps=[(3.4, 4.3)])
+    lwall("w_hall_left", 5.0, -1.6, 5.0, 6.8, gaps=[(-1.2, -0.3), (3.5, 4.4)])
+    lwall("w_hall_right", 6.3, -1.6, 6.3, 6.8, gaps=[(0.4, 1.3), (3.4, 4.3)])
+    lwall("w_bath_bed", 6.3, 2.4, 9.7, 2.4)
+    lwall("w_closet", 8.7, -1.6, 8.7, 2.4)
+    # Landmarks that make each room readable at a glance.
+    box("mantel", 0.9, 6.45, 0, 2.1, 6.8, 1.3, "trim")
+    box("bay", 2.2, 6.8, 0, 3.8, 7.4, 0.02, "iron", shadow=False)
+    box("counter", 0.2, 1.4, 0, 2.7, 2.0, 0.9, "laminate")
+    box("fridge", 0.2, -1.4, 0, 0.95, -0.7, 1.7, "trim")
+    box("range", 3.9, 1.4, 0, 4.7, 2.0, 0.9, "trim")
+    box("tub", 6.4, -1.4, 0, 8.6, -0.6, 0.55, "trim")
+    box("pedestal", 6.6, 1.6, 0, 7.1, 2.2, 0.8, "trim")
+    box("toilet", 7.9, 1.8, 0, 8.3, 2.3, 0.7, "trim")
+    box("bed", 8.5, 3.2, 0, 9.6, 5.3, 0.5, "mattress")
+    box("desk", 6.4, 6.2, 0, 7.5, 6.8, 0.75, "furniture")
+    box("front_door", 5.2, 6.78, 0, 6.1, 6.82, 2.0, "iron", shadow=False)
+    return anchors
+
+
 CROPS = {"4x5": (1080, 1350), "16x9": (1920, 1080)}
 
 # Each shot: the set to build, the phone position, yaw (degrees, left is
 # positive), vertical shift per crop, and optionally pitch (degrees down) and
 # lens angles (portrait vertical, landscape horizontal) for close-ups.
 ROOMS = {
+    "floor": dict(build=build_floor, loc=(4.85, 2.6, 0.5), yaw=-45, pitch=-30, ortho={"4x5": 17, "16x9": 20}, shift={"4x5": 0, "16x9": 0}),
     "parlor": dict(build=build_parlor, loc=(4.75, 0.25, 1.5), yaw=24, shift={"4x5": -0.14, "16x9": -0.1}),
     "hall": dict(build=build_hall, loc=(0.65, 0.3, 1.5), yaw=0, shift={"4x5": -0.1, "16x9": -0.08}),
     "kitchen": dict(build=build_kitchen, loc=(1.85, 0.2, 1.55), yaw=0, shift={"4x5": -0.12, "16x9": -0.1}),
@@ -679,6 +741,18 @@ def frame_crop(scene, cam_obj, room, crop):
     else:
         cam.sensor_fit, cam.angle = "HORIZONTAL", math.radians(landscape)
     cam.shift_y = shot["shift"][crop]
+    cam.clip_end = 200
+    scene.render.film_transparent = "ortho" in shot
+    scene.render.image_settings.color_mode = "RGBA" if "ortho" in shot else "RGB"
+    if "ortho" in shot:
+        # Isometric-style cutaway: looking down 60 degrees, turned 45.
+        cam.type, cam.sensor_fit, cam.ortho_scale = "ORTHO", "AUTO", shot["ortho"][crop]
+        rot = (math.radians(60), 0, math.radians(shot["yaw"]))
+        cam_obj.rotation_euler = rot
+        forward = cam_obj.rotation_euler.to_matrix() @ Vector((0, 0, -1))
+        cam_obj.location = Vector(shot["loc"]) - forward * 60
+        return
+    cam.type = "PERSP"
     cam_obj.location = shot["loc"]
     cam_obj.rotation_euler = (math.radians(90 - shot.get("pitch", 0)), 0, math.radians(shot["yaw"]))
     # 3.5 px at 1080 wide. Landscape frames hold more of the room, so their
