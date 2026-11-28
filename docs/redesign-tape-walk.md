@@ -297,7 +297,7 @@ What the current script is: a generic one-bedroom built from boxes (sofa, TV, pl
 - per-room stills, light and dark, two crops, as AVIF with WebP fallback
 - `flaws.json`: each flaw's id, room, label, and position in every crop, from `world_to_camera_view`
 - the lease on the kitchen counter, closed and open
-- a cutaway GLB of the whole floor in the same style for the walkthrough's room picker and the punch list map, replacing the soft-lit dollhouse
+- a rendered cutaway of the whole floor in the same style for the walkthrough's room picker and the punch list map, replacing the soft-lit dollhouse
 - one look-dev still of the parlor goes first. Every later render is checked against it by eye, with the familiar parts (the bay window, the radiator) kept in frame
 
 **Look-dev results (28 Nov).** `scripts/blender/unit2.py` builds the parlor; the marks come from `scripts/blender/marks/`. Renders take about 4 seconds each on the Mac. What the first passes taught:
@@ -319,7 +319,7 @@ What the current script is: a generic one-bedroom built from boxes (sofa, TV, pl
 - Doors seen edge-on in the hall are flush; panelled doors there turned into ink masses. The front door keeps its panels, deadbolt, chain and peephole.
 - Landscape frames use lighter lines (4.6 px at 1920) because they hold more of the room.
 
-The 2D kit is in `design/tape-walk/2d/`: six torn tape strips, the arrow tab, the landlord's charge slip, the tape icon and a tape strip sized for the wordmark. The wordmark itself stays live text in Archivo with the strip behind "Lookout", so it needs no outlined font. The cutaway GLB of the whole floor is still to do: the rooms are separate sets, so it needs a floor plan that joins them.
+The 2D kit is in `design/tape-walk/2d/`: six torn tape strips, the arrow tab, the landlord's charge slip, the tape icon and a tape strip sized for the wordmark. The wordmark itself stays live text in Archivo with the strip behind "Lookout", so it needs no outlined font. The whole-floor overview is a rendered cutaway (`floor` shot in `unit2.py`) rather than a GLB: the flat ink materials are shader nodes that don't survive a glTF export, and a transparent still in both themes keeps the look identical to the room shots. `flaws.json` holds each room's center for placing labels. Not done yet: flaw positions on the plan, which need each room's offset in the shared plan.
 
 ## 9. Product changes the concept implies
 
