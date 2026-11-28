@@ -1,0 +1,151 @@
+/* The tape walk. Pink is the renter's tape, ink is the landlord's paper, and every
+ * thick line or hard shadow stands for something physical in the apartment. */
+
+:root {
+  --tape-wall: #ffffff;
+  --tape-ink: #0e0e0e;
+  --tape-pink: #ff2e88;
+  --tape-concrete: #ebebeb;
+  --tape-graphite: #5e5e5e;
+  --tape-line: 3px;
+  --tape-shadow: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tape-wall: #111111;
+    --tape-ink: #f2f2f2;
+    --tape-pink: #ff4d9e;
+    --tape-concrete: #1e1e1e;
+    --tape-graphite: #a8a8a8;
+  }
+}
+
+.tape-page {
+  /* Sits above the old pages' dotted background, which still lives on body. */
+  position: relative;
+  z-index: 0;
+  min-height: 100vh;
+  background: var(--tape-wall);
+  color: var(--tape-ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* Headlines: wide, heavy, tight. */
+.tape-display {
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+/* A strip of tape with a note written on it. */
+.tape {
+  --tape-fill: var(--tape-pink);
+  position: relative;
+  display: inline-block;
+  transform: rotate(var(--tape-angle, 0deg));
+}
+.tape__strip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--tape-fill);
+  fill-opacity: 0.92;
+  filter: drop-shadow(3px 3px 0 var(--tape-ink));
+  transition: filter 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tape__note {
+  position: relative;
+  padding: 0.4rem 1.1rem;
+  color: #0e0e0e;
+  font-family: var(--font-marker), 'Comic Sans MS', cursive;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Buttons: pressing one moves it into its shadow, like smoothing tape flat. */
+.tape-btn {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  border: var(--tape-line) solid var(--tape-ink);
+  box-shadow: var(--tape-shadow) var(--tape-shadow) 0 var(--tape-ink);
+  color: #0e0e0e;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-variation-settings: 'wdth' 112;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tape-btn--pink {
+  background: var(--tape-pink);
+}
+.tape-btn--plain {
+  background: var(--tape-wall);
+  color: var(--tape-ink);
+}
+.tape-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--tape-ink);
+}
+.tape-btn:active {
+  transform: translate(var(--tape-shadow), var(--tape-shadow));
+  box-shadow: 0 0 0 var(--tape-ink);
+}
+
+/* Room tabs. */
+.tape-rooms ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+}
+.tape-tab {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+.tape-tab .tape {
+  --tape-fill: var(--tape-concrete);
+}
+.tape-tab[aria-current='page'] .tape {
+  --tape-fill: var(--tape-pink);
+}
+.tape-tab:hover .tape__strip {
+  filter: drop-shadow(1px 1px 0 var(--tape-ink));
+}
+.tape-tab:active .tape__strip {
+  filter: drop-shadow(0 0 0 var(--tape-ink));
+}
+.tape-tab .tape__note {
+  color: var(--tape-ink);
+}
+.tape-tab[aria-current='page'] .tape__note {
+  color: #0e0e0e;
+}
+
+.tape-btn:focus-visible,
+.tape-tab:focus-visible {
+  outline: var(--tape-line) solid var(--tape-ink);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-btn,
+  .tape__strip {
+    transition: none;
+  }
+}
