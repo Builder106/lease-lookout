@@ -1,0 +1,224 @@
+{
+  "parlor": {
+    "4x5": [
+      {
+        "id": "parlor-scuff",
+        "kind": "flaw",
+        "label": "scuff between the mantel and the bay",
+        "x": 0.3618,
+        "y": 0.4527,
+        "visible": true
+      },
+      {
+        "id": "parlor-stain",
+        "kind": "flaw",
+        "label": "stain on the floor",
+        "x": 0.18,
+        "y": 0.7779,
+        "visible": true
+      },
+      {
+        "id": "parlor-outlet",
+        "kind": "flaw",
+        "label": "missing outlet cover",
+        "x": 0.9274,
+        "y": 0.5928,
+        "visible": true
+      }
+    ],
+    "16x9": [
+      {
+        "id": "parlor-scuff",
+        "kind": "flaw",
+        "label": "scuff between the mantel and the bay",
+        "x": 0.4209,
+        "y": 0.4402,
+        "visible": true
+      },
+      {
+        "id": "parlor-stain",
+        "kind": "flaw",
+        "label": "stain on the floor",
+        "x": 0.3167,
+        "y": 0.8543,
+        "visible": true
+      },
+      {
+        "id": "parlor-outlet",
+        "kind": "flaw",
+        "label": "missing outlet cover",
+        "x": 0.7448,
+        "y": 0.6186,
+        "visible": true
+      }
+    ]
+  },
+  "hall": {
+    "4x5": [
+      {
+        "id": "hall-scuff",
+        "kind": "flaw",
+        "label": "scuff along the hall wall",
+        "x": 0.286,
+        "y": 0.5932,
+        "visible": true
+      },
+      {
+        "id": "hall-dent",
+        "kind": "flaw",
+        "label": "dent in the front door frame",
+        "x": 0.5921,
+        "y": 0.4774,
+        "visible": true
+      }
+    ],
+    "16x9": [
+      {
+        "id": "hall-scuff",
+        "kind": "flaw",
+        "label": "scuff along the hall wall",
+        "x": 0.3774,
+        "y": 0.6037,
+        "visible": true
+      },
+      {
+        "id": "hall-dent",
+        "kind": "flaw",
+        "label": "dent in the front door frame",
+        "x": 0.5528,
+        "y": 0.4563,
+        "visible": true
+      }
+    ]
+  },
+  "kitchen": {
+    "4x5": [
+      {
+        "id": "kitchen-chip",
+        "kind": "flaw",
+        "label": "chipped counter edge",
+        "x": 0.7139,
+        "y": 0.5806,
+        "visible": true
+      },
+      {
+        "id": "kitchen-cabinet",
+        "kind": "flaw",
+        "label": "cabinet door hanging off its hinge",
+        "x": 0.7573,
+        "y": 0.3065,
+        "visible": true
+      },
+      {
+        "id": "kitchen-lease",
+        "kind": "lease",
+        "label": "the lease",
+        "x": 0.233,
+        "y": 0.552,
+        "visible": true
+      }
+    ],
+    "16x9": [
+      {
+        "id": "kitchen-chip",
+        "kind": "flaw",
+        "label": "chipped counter edge",
+        "x": 0.6225,
+        "y": 0.5777,
+        "visible": true
+      },
+      {
+        "id": "kitchen-cabinet",
+        "kind": "flaw",
+        "label": "cabinet door hanging off its hinge",
+        "x": 0.6474,
+        "y": 0.2286,
+        "visible": true
+      },
+      {
+        "id": "kitchen-lease",
+        "kind": "lease",
+        "label": "the lease",
+        "x": 0.3471,
+        "y": 0.5412,
+        "visible": true
+      }
+    ]
+  },
+  "bathroom": {
+    "4x5": [
+      {
+        "id": "bath-grout",
+        "kind": "flaw",
+        "label": "cracked grout above the tub",
+        "x": 0.1435,
+        "y": 0.6984,
+        "visible": true
+      },
+      {
+        "id": "bath-ceiling",
+        "kind": "flaw",
+        "label": "water stain on the ceiling",
+        "x": 0.5077,
+        "y": 0.1183,
+        "visible": true
+      }
+    ],
+    "16x9": [
+      {
+        "id": "bath-grout",
+        "kind": "flaw",
+        "label": "cracked grout above the tub",
+        "x": 0.2958,
+        "y": 0.8694,
+        "visible": true
+      },
+      {
+        "id": "bath-ceiling",
+        "kind": "flaw",
+        "label": "water stain on the ceiling",
+        "x": 0.5044,
+        "y": 0.1308,
+        "visible": true
+      }
+    ]
+  },
+  "bedroom": {
+    "4x5": [
+      {
+        "id": "bed-holes",
+        "kind": "flaw",
+        "label": "nail holes above the desk",
+        "x": 0.2307,
+        "y": 0.38,
+        "visible": true
+      },
+      {
+        "id": "bed-pull",
+        "kind": "flaw",
+        "label": "missing drawer pull on the desk",
+        "x": 0.2431,
+        "y": 0.6298,
+        "visible": true
+      }
+    ],
+    "16x9": [
+      {
+        "id": "bed-holes",
+        "kind": "flaw",
+        "label": "nail holes above the desk",
+        "x": 0.3457,
+        "y": 0.3222,
+        "visible": true
+      },
+      {
+        "id": "bed-pull",
+        "kind": "flaw",
+        "label": "missing drawer pull on the desk",
+        "x": 0.3528,
+        "y": 0.6402,
+        "visible": true
+      }
+    ]
+  }
+}
