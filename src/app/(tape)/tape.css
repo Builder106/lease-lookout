@@ -149,3 +149,98 @@
     transition: none;
   }
 }
+
+/* A room on the tour: photo and words side by side on wide screens. */
+.tape-tour__body {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0.5rem 1rem 3rem;
+  max-width: 72rem;
+}
+@media (min-width: 900px) {
+  .tape-tour__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 3rem;
+    padding-inline: 2rem;
+  }
+}
+.tape-tour__text h1 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  margin: 0 0 1rem;
+}
+.tape-tour__text p {
+  max-width: 36ch;
+}
+.tape-tour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.tape-tour__fine {
+  margin-top: 1.75rem;
+  color: var(--tape-graphite);
+  font-size: 0.875rem;
+}
+
+/* The photo, framed like everything else, with tappable flaws. */
+.tape-photo {
+  position: relative;
+  margin: 0;
+}
+.tape-photo picture,
+.tape-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tape-photo picture {
+  border: var(--tape-line) solid var(--tape-ink);
+  box-shadow: var(--tape-shadow) var(--tape-shadow) 0 var(--tape-ink);
+}
+.tape-photo figcaption {
+  margin-top: 0.9rem;
+  color: var(--tape-graphite);
+  font-size: 0.875rem;
+}
+.tape-photo__spot {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: -50% -50%;
+  padding: 0;
+  border: var(--tape-line) dashed var(--tape-pink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.tape-photo__spot[aria-pressed='true'] {
+  border-color: transparent;
+}
+.tape-photo__spot:focus-visible {
+  outline: var(--tape-line) solid var(--tape-ink);
+  outline-offset: 3px;
+}
+/* Tape sits just above the flaw so the flaw stays visible in the photo. */
+.tape-photo__spot .tape {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -0.9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tape--slap {
+    animation: tape-slap 0.28s cubic-bezier(0.34, 1.6, 0.64, 1);
+  }
+}
+@keyframes tape-slap {
+  from {
+    scale: 1.35;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
