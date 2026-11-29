@@ -24,15 +24,21 @@ describe('Tape', () => {
   });
 
   it('adds a class name when given one', () => {
-    expect(renderToStaticMarkup(<Tape seed="a" className="big">x</Tape>)).toContain('tape big');
+    expect(
+      renderToStaticMarkup(
+        <Tape seed="a" className="big">
+          x
+        </Tape>
+      )
+    ).toContain('tape big');
   });
 });
 
 describe('TapeLink and TapeButton', () => {
   it('renders a pink link by default and a plain one on request', () => {
-    expect(renderToStaticMarkup(<TapeLink href="/walkthrough">Start your walk</TapeLink>)).toContain(
-      'tape-btn--pink'
-    );
+    expect(
+      renderToStaticMarkup(<TapeLink href="/walkthrough">Start your walk</TapeLink>)
+    ).toContain('tape-btn--pink');
     expect(
       renderToStaticMarkup(
         <TapeLink href="/x" look="plain" className="wide">
