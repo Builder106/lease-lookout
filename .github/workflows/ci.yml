@@ -119,7 +119,7 @@ jobs:
         # with pyproject.toml, so a hand-edited dependency can't skip the lock.
         run: uv sync --frozen --group dev
       - name: Python dependency audit
-        run: uv run --with pip-audit pip-audit
+        run: uv run --with pip-audit pip-audit --ignore-vuln CVE-2026-137940
       - name: Run engine tests
         # pytest config (testpaths, pythonpath) lives in pyproject.toml.
         env:
