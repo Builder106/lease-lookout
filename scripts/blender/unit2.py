@@ -755,10 +755,11 @@ def frame_crop(scene, cam_obj, room, crop):
     cam.type = "PERSP"
     cam_obj.location = shot["loc"]
     cam_obj.rotation_euler = (math.radians(90 - shot.get("pitch", 0)), 0, math.radians(shot["yaw"]))
-    # 3.5 px at 1080 wide. Landscape frames hold more of the room, so their
-    # lines are a little lighter for the same visual weight.
-    weight = 3.5 if crop == "4x5" else 4.6
-    scene.render.line_thickness = weight
+    # Pixels in the finished picture. The page shows a 1080 px portrait at 400 to
+    # 600 px, so 6 px there reads as the UI's 3 px border. Blender multiplies the
+    # scene thickness by the line style's, so only one of them carries the weight.
+    scene.render.line_thickness = 1.0
+    weight = 6.0 if crop == "4x5" else 5.0
     bpy.context.view_layer.freestyle_settings.linesets[0].linestyle.thickness = weight
 
 
