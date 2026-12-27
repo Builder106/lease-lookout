@@ -2,6 +2,16 @@
 
 notes from building LeaseLookout (originally LeaseLocker), a connecticut and northeast tenant-rights tool.
 
+## 2026-12-26
+
+### cut the redesign way down
+
+the tape walk plan was doing too much: a five-room practice tour of a fake apartment sitting in front of the real walkthrough, which already had five jobs on its first screen. now it's one sample room on the home page, one button, then the camera. everything else gets its own page or waits (list in `docs/redesign-tape-walk.md`).
+
+also found out why the rooms looked so clunky. blender multiplies the scene line thickness by the line style's thickness, so 3.5 px lines were coming out around 12 px. set it once and re-rendered everything, and suddenly it looks like a living room :)
+
+small honesty fix too: the copy says "we never store your photos" instead of "your photos stay on your phone", since photos can go to gemini when the phone can't describe them itself.
+
 ## 2026-11-28
 
 ### evidence-first landing page

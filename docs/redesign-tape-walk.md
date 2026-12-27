@@ -1,6 +1,8 @@
 # Redesign plan: the tape walk
 
-A plan for a full neobrutalist redesign of leaselookout.com for college students renting off campus, from the day they sign a lease to the day the deposit comes back. Nothing here is built yet. When the build starts, the Concept Card and System below replace the floor plan sections of `DESIGN.md`.
+A plan for a full neobrutalist redesign of leaselookout.com for college students renting off campus, from the day they sign a lease to the day the deposit comes back. Cut down on 26 Dec 2026: the first version did too much, with a five-room practice tour in front of the real walkthrough and a list of extra features behind it. Sections 5, 6, 9 and 10 describe the shorter version. The research, the art direction and the apartment model still stand.
+
+The one-room home page is built on the topic branch. The Concept Card and System below replace the floor plan sections of `DESIGN.md` when the walkthrough itself is restyled.
 
 ## 1. What the site is for
 
@@ -114,75 +116,30 @@ Portability is scored lower-is-better. Warmth is added because this is a mission
 ## 5. Concept card
 
 ```
-Idea:        Real estate marks things with tape: "sign here" flags on the papers,
-             blue tape on every flaw before closing. LeaseLookout gives students
-             both, in pink: tabs on the lease before they sign, tape on the walls
-             when they move in.
-Metaphor:    one student apartment across one lease year, roll of tape in hand.
-Signature:   one gesture on two surfaces. Tap a tab on the lease, or a scuff on the
-             wall: a strip of pink tape slaps on and smooths flat (its hard shadow
-             collapses). On the lease, the clause under the tape gets a marker
-             note in plain words (for invited users until legal-aid review;
-             the public tab opens the invite). On the wall, the camera date stamp prints. At
-             the front door the payoff runs in reverse: the landlord's May charges
-             drop onto the walls and every charge that lands on tape gets stamped
-             "on record, Aug 28".
-Emotion:     signing: "I know what I'm agreeing to, and I don't have to sign today."
-             move-in: "Ten minutes, and they can't pin it on me."
-Motion verb: slap and smooth: fast landing with a small overshoot, then pressed flat.
-Screenshot:  signing: a stapled lease on a laminate counter, five pink arrow tabs
-             out of its edge, one page open, "jointly and severally liable" under
-             tape, marker note "you EACH owe all of it".
-             move-in: a bare white wall, a crooked strip of pink tape beside a
-             scuff, "scuff, already here", digicam stamp 08 28 '26.
-Structure:   the site is one sample unit (Unit 2, labelled as a sample) with its
-             lease on the kitchen counter. You move from the lease to the rooms,
-             wall by wall. One unit of content is a lease tab or a room. A strip
-             of tape labels across the top (LEASE, KITCHEN, BATH, BEDROOM, LIVING,
-             DOOR) replaces the navbar. The first frame follows the student
-             calendar: the lease from October to April, the walls from May to
-             September. Your own walkthrough is the same unit with bare walls.
-Escape hatch: the punch list, a plain list of every lease tab, room and taped item
-             with real links, one tap away from every view.
+Idea:        Home buyers put tape on every flaw before they close. LeaseLookout
+             gives renters the same roll of tape on move-in day.
+Signature:   tap a flaw and a strip of pink tape slaps on beside it.
+Emotion:     "Ten minutes, and they can't pin it on me."
+Motion verb: slap: a fast landing with a small overshoot.
+Screenshot:  an empty living room in ink, one pink strip by a scuff, two dashed
+             outlines waiting.
+Rule:        one job per screen, and one button that moves you on.
 ```
 
-## 6. Structure plan
+## 6. Structure
 
-```
-DESKTOP (1440)                                          PHONE (390)
-+-------------------------------------------------------+  +----------------------+
-| [LL]  LEASE  KITCHEN  BATH  BEDROOM  LIVING  DOOR     |  | ==== ---- ---- ----  |  room progress
-|                 (tape labels; current one pink, flat) |  | LL     Punch list    |
-|                                         [Punch list]  |  +----------------------+
-|  +------------------------------+                     |  | [room photo, 4:5]    |
-|  | room photo (Blender, phone   |  Headline           |  |  tape on the scuff   |
-|  | lens, eye level), tape on    |  set big            |  |  stamp 08 28 '26     |
-|  | each flaw, date stamp        |                     |  +----------------------+
-|  +------------------------------+  what to shoot here |  | Headline             |
-|                                    rule it relates to |  | what to shoot here   |
-|  [Start your walk]  [See the punch list]             |  | [Start your walk]    |
-+-------------------------------------------------------+  +----------------------+
- scroll moves to the next wall (snap); the URL follows      tap right edge or swipe for
- the room; back returns to the last room                   the next room, like stories
-```
-
-| Route | Place in the unit | Content |
+| Route | The one job | What is on it |
 |---|---|---|
-| `/` | the entry: the lease on the counter (Oct to Apr) or the entry wall (May to Sep) | the season's promise and signature gesture, with the other moment one tap away |
-| `/lease` | the sample lease on the kitchen counter, closed | public: the lease with its pink tabs out, each tab labelled by topic only (roommates, length, renewal, co-signer, deposit, fees); "There's no rush"; tapping a tab slaps it flat and opens the invite. The showing walk is the public help before signing |
-| `/lease/[tab]` | one tab, its page open | behind the invite until legal-aid review: the clause under tape, a plain-words note, the rule and citation where `rules/` has one, a share button for roommates and co-signers |
-| `/tour/kitchen` | kitchen | what to shoot (counters, stove, under the sink); the lease on the counter links back to `/lease` |
-| `/tour/bathroom` | bathroom | grout, caulk, the fan; mold is a habitability problem, not your bill |
-| `/tour/bedroom` | bedroom | nail holes and scuffs; normal wear vs damage |
-| `/tour/living-room` | living room | carpet, windows, the radiator; privacy note: photos stay on your phone |
-| `/tour/door` | the front door, inside | your deposit and the two dates; the May payoff; send the walk to the group chat; start yours |
-| `/punch-list` | escape hatch | every lease tab, room and taped item as a plain linked list |
-| `/walkthrough`, `/walkthrough/[room]` | your own unit | the same rooms with bare walls; camera, tape, notes |
-| `/lease/check` | the student's own lease | the Connecticut lease check and its invite form, once |
-| `/privacy`, `/login`, `/invite-request` | taped to the back of the door | plain pages in the same system |
-| 404 | a bare wall | one strip of tape: "this room isn't on the lease" |
+| `/` | show the idea | one sample room with three flaws, one taped already; one sentence; one button into the real walk. The lease check invite folds away in the footer |
+| `/walkthrough` | pick a room | the room list with what is done. No 3D apartment, no deposit form, no letter box |
+| `/walkthrough/[room]` | record a room | take a photo, tap each flaw to tape it, go to the next room. The note is optional. The law text and the photo processing details sit behind one link |
+| `/walkthrough/done` | keep the record | the deposit amount and the two dates, asked for once there is something worth protecting |
+| `/letter` | check a charge | paste the landlord's letter and compare it with the record |
+| `/privacy`, `/login` | plain pages | the same type and colors |
 
-The legal notice, statutes link and source code live on the back of the front door, the way people tape notes inside a door. Each room is server-rendered HTML with its own URL, so crawlers, keyboards and no-JS visitors get a plain vertical page of rooms.
+The sample room is not a place to visit. It has no address of its own, no tabs and no next room.
+
+Photo processing has to be described exactly. LeaseLookout never stores photos, but when a phone can't describe a photo itself, the photo goes to Google's Gemini API. So the site can say "We never store your photos" and can't say "Your photos stay on your phone".
 
 ## 7. Art direction system
 
@@ -235,7 +192,7 @@ GSAP only, on its ticker. The old `motion` dependency goes with the old hero.
 | next wall | `power3.out`, horizontal push | 0.6 s |
 | stamp print | `steps(4)` | 0.24 s |
 
-Stagger is 40 ms. Idle: one torn tape end lifts and settles by about two degrees, slowly, on the visible room only, and stops off screen. Under reduced motion all tape is already placed, the stories view becomes a plain scroll, and nothing animates.
+Stagger is 40 ms. Idle: one torn tape end lifts and settles by about two degrees, slowly, on the visible room only, and stops off screen. Motion plays for every visitor.
 
 ### Voice
 
@@ -271,6 +228,8 @@ Blender runs on the Mac with Metal, from scripts in `scripts/blender/` so every 
 | OG images | Blender + type | two: the lease with its tabs (signing season) and the entry wall with tape on the scuff (move-in) |
 
 ## 8a. The apartment model
+
+**Line weight fix (26 Dec).** Blender multiplies the scene's line thickness by the line style's, so the first renders drew lines meant to be 3.5 px at about 12 px, and wide shots at about 21 px. The script now sets the weight once: 6 px in portrait and 5 px in landscape. All five rooms were rendered again. The living room is the sample room; the others are kept as small pictures for the room list.
 
 Decision (28 Nov): rebuild on `scripts/blender/apartment.py`, improve it, and draw it in the site's own style so it can't pass for stock 3D.
 
@@ -321,48 +280,41 @@ What the current script is: a generic one-bedroom built from boxes (sofa, TV, pl
 
 The 2D kit is in `design/tape-walk/2d/`: six torn tape strips, the arrow tab, the landlord's charge slip, the tape icon and a tape strip sized for the wordmark. The wordmark itself stays live text in Archivo with the strip behind "Lookout", so it needs no outlined font. The whole-floor overview is a rendered cutaway (`floor` shot in `unit2.py`) rather than a GLB: the flat ink materials are shader nodes that don't survive a glTF export, and a transparent still in both themes keeps the look identical to the room shots. `flaws.json` holds each room's center for placing labels. Not done yet: flaw positions on the plan, which need each room's offset in the shared plan.
 
-## 9. Product changes the concept implies
+## 9. Product changes
 
-These change the walkthrough, not just its look, so they need their own review before the build.
+In this version:
 
-1. **Tape on the photo.** After a photo, the renter taps each flaw to stick tape on it and writes a short note. Coordinates are stored with the photo in IndexedDB. This makes the evidence point at something instead of "kitchen, general".
-2. **Punch list export.** A dated list of every taped flaw with its photo, to send to the landlord at move-in and keep. In Connecticut this is the checklist § 47a-7c describes, so the export should match what that walk-through needs. Legal-aid review of the rule comes before the site says so in plain words.
-3. **Pull the tape at move-out.** The walk reopens each strip so the renter can photograph the same spot again, as buyers do at the final walk.
-4. **Roommates.** A shareable read-only copy of the punch list for the group chat. Real syncing would put records on a server, which the privacy promise rules out, so this stays an export.
-5. **The sample lease (invite-only until legal-aid review).** Unit 2's lease, written for the site and labelled as a sample, with tabs on the clauses students most often miss. Tabs backed by `rules/` quote the statute. Tabs without a rule explain what to read for and never call a clause illegal.
-6. **The showing walk.** The walkthrough gets a "showing" mode for the tour before signing: tape what's broken, then share a list to ask the landlord to fix it in writing before the student signs. The photos are dated, so the same record helps at move-in.
-7. **Key dates to the calendar.** From the student's own lease: the renewal notice deadline, move-out, and the state's deposit deadline after move-out, exported as a calendar file. Nothing is stored on our servers.
-8. **The student's own lease check stays invite-only** (Connecticut) until legal-aid review. It uploads the lease to our storage today, which doesn't fit the walkthrough's "stays on your phone" promise. A later version could read the lease in the browser instead.
-9. **The isometric dollhouse leaves the public pages.** Rooms become walls you face. A flat floor plan drawn in Glaxnimate can stay as the room picker on desktop if testing shows people need it.
+1. **Tape on the photo.** After a photo, the renter taps each flaw to put tape on it. Positions are stored with the photo in IndexedDB, so the record points at something instead of "kitchen, general".
+2. **Deposit and dates move to the end.**
+3. **The deduction letter gets its own page.**
+4. **The 3D apartment goes.**
+
+Parked until people using the short version ask for them: the signing-season lease pages, showing mode, calendar export, the roommate copy, the punch list export and re-shooting each spot at move-out. The sample lease also still needs legal-aid review.
 
 ## 10. Build order
 
-| Step | Work | Where |
+| Step | Work | State |
 |---|---|---|
-| 0 | No production changes before Monday 30 Nov 2026, 5 pm ET (the #BuildHybridAI deadline). Asset work on the Mac and a topic branch can start before then. Keep every walkthrough feature working through the redesign, since judges may open the hosted page after the deadline | |
-| 1 | Unit 2 model (section 8a): look-dev still of one room first, then all rooms, flaw JSON, the cutaway GLB; tape set, defect marks, charge slips, wordmark and icons | Mac (Blender, Glaxnimate) |
-| 2 | Tokens, fonts, tape component, press treatment, room strip | |
-| 3 | `/`, `/lease` and `/lease/[tab]`, `/tour/[room]`, punch list, 404; the entry picks its first frame from the date (New York time, rebuilt daily) | |
-| 4 | Signature tape slap and the door payoff on one driver module | |
-| 5 | Walkthrough restyle and tape on the photo | |
-| 6 | Lease check, privacy, login, invite pages | |
-| 7 | QA on a production build: two awwwards passes, a fresh critic each pass, screenshots of every view, then the AA accessibility audit and copy review last | build host |
-| 8 | Ship by pushing to `main` after the pre-push checks pass | |
-
-More than five commits, so this runs on a topic branch and the `staging` deployment before it lands on `main`.
+| 1 | Apartment renders and tape art | done, lines fixed 26 Dec |
+| 2 | Colors, fonts, tape and buttons | done |
+| 3 | One-room home page | built 26 Dec, on the topic branch |
+| 4 | Room list and room pages: camera, tape on the photo, next room | next |
+| 5 | Deposit and dates at the end; the letter page | |
+| 6 | Privacy and login in the same style | |
+| 7 | QA on a production build, then the AA accessibility audit and copy review last | |
+| 8 | `staging`, then `main` after the pre-push checks pass | |
 
 ## 11. Genericness check
 
-- Skeleton: one apartment and its lease, tabs and rooms as navigation, a punch list as the escape hatch. No navbar, hero, stacked sections or footer.
-- Removed from the current site: numbered 01 to 04 steps, three equal clause cards, the duplicated invite form, the abstract paper hero, mono labels.
-- Neobrutal parts each carry a meaning: thick ink lines are the landlord's paperwork, pink tape is the renter, the hard shadow collapsing is tape being pressed flat.
+- The home page is one room you can touch. No navbar, stacked sections or feature cards.
+- Thick ink lines are the apartment, pink is only ever the renter's tape, and a button's shadow collapsing is tape being pressed flat.
 
-## Decisions (answered 28 Nov 2026)
+## Decisions
 
-1. **Apartment script:** reuse `scripts/blender/apartment.py`, improve it, and match the site's art style (section 8a).
-2. **Mark:** the tape wordmark replaces the watchtower.
-3. **Start:** production changes begin after Monday 30 Nov 2026, 5 pm ET.
-4. **Lease pages:** the sample lease's clause pages stay behind the invite until legal-aid review. The public site shows the closed lease with topic tabs, the "no rush" advice and the showing walk, and quotes no rules. The current homepage's public clause cards with verdicts go away in the redesign.
+1. **Apartment script** (28 Nov): reuse `scripts/blender/apartment.py`, improve it, and match the site's art style (section 8a).
+2. **Mark** (28 Nov): the tape wordmark replaces the watchtower. The home page uses it now; the other pages follow in steps 4 to 6.
+3. **Lease pages** (28 Nov): clause pages stay private until legal-aid review. Parked on 26 Dec.
+4. **Scope** (26 Dec): one sample room, then the camera. Everything else waits or gets its own page.
 
 ## Sources
 
