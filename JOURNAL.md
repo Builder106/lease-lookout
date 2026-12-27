@@ -4,6 +4,16 @@ notes from building LeaseLookout (originally LeaseLocker), a connecticut and nor
 
 ## 2026-12-26
 
+### threw out the ink drawings, the page is a room now
+
+the outlined rooms looked awful, honestly. like a CAD file with a pink sticker on it. and it was the wrong idea anyway: this whole thing is about photos of real wear, so why was the sample a cartoon with no wear in it?
+
+so the home page is now one photo-like render of an old apartment, sage wall, beat up oak floor, sun coming in sideways, and the headline just sits on the wall. dark mode is the same room at night with a streetlight outside, which might be my favourite bit :)
+
+the tape is real too. every shot gets rendered twice, bare and taped, and each strip on the page is a cutting from the taped one, so the shadows line up for free.
+
+`unit2.py` and `public/tour/` are dead now but still in the repo.
+
 ### cut the redesign way down
 
 the tape walk plan was doing too much: a five-room practice tour of a fake apartment sitting in front of the real walkthrough, which already had five jobs on its first screen. now it's one sample room on the home page, one button, then the camera. everything else gets its own page or waits (list in `docs/redesign-tape-walk.md`).

@@ -1,6 +1,6 @@
 # Redesign plan: the tape walk
 
-A plan for a full neobrutalist redesign of leaselookout.com for college students renting off campus, from the day they sign a lease to the day the deposit comes back. Cut down on 26 Dec 2026: the first version did too much, with a five-room practice tour in front of the real walkthrough and a list of extra features behind it. Sections 5, 6, 9 and 10 describe the shorter version. The research, the art direction and the apartment model still stand.
+A plan for a full redesign of leaselookout.com for college students renting off campus, from the day they sign a lease to the day the deposit comes back. Cut down on 26 Dec 2026: the first version did too much, with a five-room practice tour in front of the real walkthrough and a list of extra features behind it. Sections 5, 6, 9 and 10 describe the shorter version. The look changed the same day: the ink-outline neobrutalism is gone, and the page is now a photo of a worn room (sections 7 and 8). The research still stands.
 
 The one-room home page is built on the topic branch. The Concept Card and System below replace the floor plan sections of `DESIGN.md` when the walkthrough itself is restyled.
 
@@ -88,7 +88,7 @@ Renters rarely get this ritual, even though their money depends on the same evid
 - FlowFest 2025 won an Awwwards Site of the Day (7.36) with sticker-style type and tilted labels, on a cream ground this brand can't use. [coroboros award research]
 - Live references checked: FlowFest (tilted sticker labels, outlined display type) and Feastables (chunky outlines, and an email modal on arrival that a trust product should never copy). Screenshots are in `docs/inspiration/neobrutal/`, which git ignores.
 
-For LeaseLookout, the style works where its rawness stands for something physical: the renter's rough, hand-placed evidence against a landlord's tidy spreadsheet. Every thick line and hard shadow below has to stand for a real thing in the apartment.
+**Dropped on 26 Dec.** The built page looked cold and empty: outlined boxes for rooms, with nothing in them anyone would call worn. LeaseLookout is about photos of real damage, so the page now shows a photo of real damage.
 
 ## 4. Concepts
 
@@ -121,7 +121,7 @@ Idea:        Home buyers put tape on every flaw before they close. LeaseLookout
 Signature:   tap a flaw and a strip of pink tape slaps on beside it.
 Emotion:     "Ten minutes, and they can't pin it on me."
 Motion verb: slap: a fast landing with a small overshoot.
-Screenshot:  an empty living room in ink, one pink strip by a scuff, two dashed
+Screenshot:  late sun on a green wall, one pink strip by a scuff, two dashed
              outlines waiting.
 Rule:        one job per screen, and one button that moves you on.
 ```
@@ -141,58 +141,22 @@ The sample room is not a place to visit. It has no address of its own, no tabs a
 
 Photo processing has to be described exactly. LeaseLookout never stores photos, but when a phone can't describe a photo itself, the photo goes to Google's Gemini API. So the site can say "We never store your photos" and can't say "Your photos stay on your phone".
 
-## 7. Art direction system
+## 7. Art direction
 
-### Palette
+The room is the page. The first screen is one photo of a lived-in apartment: sage paint over old plaster, a worn oak floor, a radiator under a sash window, sun coming in low from the side. The headline sits on the bare part of the wall. Everything set over the photo stays plain, so the photo and the tape do the work.
 
-| Role | Light | Dark | Meaning |
-|---|---|---|---|
-| Wall | `#FFFFFF` | `#111111` | the ground: rental white |
-| Ink | `#0E0E0E` | `#F2F2F2` | text, borders, hard shadows, the landlord's charges |
-| Tape pink | `#FF2E88` | `#FF4D9E` | the renter's marks: tape, primary buttons, recorded rooms |
-| Concrete | `#EBEBEB` | `#1E1E1E` | floors, quiet surfaces, untaped room labels |
-| Graphite | `#5E5E5E` | `#A8A8A8` | secondary text |
-| Stamp orange | `#FF7A00` | `#FF8A1F` | camera date stamps, inside photos only |
+- **Tape is the only pink thing, and it is real.** The strips on the flaws, the name and the button are all the same rendered painter's tape, with crepe texture, torn ends and marker writing.
+- **Light and dark are day and night.** Dark mode is the same room after dark, with a streetlight coming through the window.
+- **No drawn chrome.** No outlined boxes, hard shadows or cards.
+- **Type.** Archivo at normal width for reading and headlines (weight 720, tight tracking). Shantell Sans only ever on tape, because it is the renter's handwriting.
+- **Motion.** A strip lands with a small overshoot (0.32 s). The button lifts off the wall on hover and smooths flat when pressed. Motion plays for every visitor.
 
-Pink is kept because the concept now gives it a reason: fluorescent pink tape is a real product, and pink still means "the renter's side". Contrast (AA): ink on pink is 5.5:1, so small text on tape is fine. Pink text on white is 3.5:1, so pink is used for text only at large bold sizes. Stamps are decorative copies of a date that also appears as real text.
-
-No blue (pink with baby blue reads as a gender reveal), no cream, no gradients.
-
-### Type
-
-| Role | Face | Setting |
+| Role | Light | Dark |
 |---|---|---|
-| Display and body | Archivo (Google, variable width and weight) | headlines at width 125, weight 900, tracking -0.03em, leading 0.9; body at width 100, weight 400, 17 to 18 px, leading 1.5 |
-| Writing on tape | Shantell Sans (Google, marker handwriting) | labels and tape notes only, weight 600, 15 to 20 px |
-| Date stamps | DSEG7 Classic (OFL, self-hosted) | stamps inside photos only, always backed by a real date in text |
-
-One family does the reading. The marker face appears only on tape, so it always means "the renter wrote this". This replaces Bricolage Grotesque and JetBrains Mono.
-
-### Shape and material
-
-- Square corners everywhere. Borders are 3 px ink.
-- Hard shadows fall 6 px down and right with no blur.
-- Tape is the only thing with a rough edge: torn ends drawn in Glaxnimate, 92% opacity so the wall shows through like real tape, rotated -5 to 5 degrees from a seed per item so the angles never change between visits.
-- Pressing a button collapses its shadow as the button moves into it. That is tape being smoothed down, and it is the one press treatment across the site.
-- A bordered box appears only around a physical thing: a photo, a charge slip, a note.
-
-### Grid and rhythm
-
-12 columns on desktop, 4 on phones, with the gutter as the outer margin. Two strong lines: column 1 (photos) and column 8 (text). Each room is a full viewport on desktop and a full screen on phones. The door is the one room that breaks the rhythm: it is taller and carries the dates, the payoff and the share step.
-
-### Motion
-
-GSAP only, on its ticker. The old `motion` dependency goes with the old hero.
-
-| Moment | Ease | Duration |
-|---|---|---|
-| tape slap | `back.out(1.6)` | 0.28 s |
-| smoothing flat (shadow collapse) | `power2.out` | 0.18 s |
-| peel (moving out, pulling tape) | `power3.inOut` | 0.5 s |
-| next wall | `power3.out`, horizontal push | 0.6 s |
-| stamp print | `steps(4)` | 0.24 s |
-
-Stagger is 40 ms. Idle: one torn tape end lifts and settles by about two degrees, slowly, on the visible room only, and stops off screen. Motion plays for every visitor.
+| Ground below the photo | `#FFFFFF` | `#0F1714` |
+| Text | `#14201A` | `#F1F6F2` |
+| Secondary text | `#4C5A52` | `#A9B8B0` |
+| Tape | rendered | rendered |
 
 ### Voice
 
@@ -209,76 +173,18 @@ Write like an older friend who has done this before: short, direct and on the re
 - Move-in entry: "Buyers tape every scuff before they close. You get the same walk." / "Pink tape on every scuff, stain and wobbly handle. A dated photo of each. Ten minutes, before the boxes come in."
 - On a strip: "scuff, already here"
 - Door: "Your deposit: $1,450. Connecticut gives your landlord 21 days to return it." / "One lease, one deposit, four of you. Send the walk to the group chat."
-- Always visible near the start button: "Not a lawyer. Your photos stay on your phone."
+- Always visible near the start button: "No account needed. We never store your photos."
 
-## 8. Assets
+## 8. The room
 
-Blender runs on the Mac with Metal, from scripts in `scripts/blender/` so every asset can be rebuilt. Glaxnimate handles every 2D piece.
+`scripts/blender/room.py` builds the room and renders it in Cycles, on a Mac with Metal. `scripts/blender/room_pack.py` turns the renders into the files in `public/room/`.
 
-| Asset | Route | Notes |
-|---|---|---|
-| Unit 2, one still per room, light and dark | Blender | see section 8a |
-| Flaw coordinates | Blender | each flaw is an empty projected with `world_to_camera_view` into JSON, so tape anchors line up with the render at every crop |
-| Tape roll | Blender | for the OG image and the 404 |
-| Tape strips (6 tear shapes) and a torn tape arrow | Glaxnimate | the arrow is the buyers' trick for out-of-reach flaws; used on ceilings |
-| Charge slips | Glaxnimate | the landlord's May charges for the door payoff, drawn in ink |
-| Wordmark and icons | Glaxnimate | "LeaseLookout" with a strip of pink tape across "Lookout". Replaces the watchtower everywhere: header, favicon, Apple touch icon, email logo. The compact icon is the tape strip alone |
-| Sample lease on the counter | Blender | a stapled lease on Unit 2's laminate counter, closed and open; only the paper and counter are rendered, the clause text on screen is real HTML set in the type system |
-| Arrow tabs | Glaxnimate | the "sign here" flag shape cut from tape, for the lease edge; the same arrow marks out-of-reach flaws on walls |
-| OG images | Blender + type | two: the lease with its tabs (signing season) and the entry wall with tape on the scuff (move-in) |
+- **Two pictures, not one cropped twice.** Phones get a tall shot with its own camera and flaw positions; everything else gets a wide one. Both leave bare wall where the headline and the top bar go.
+- **Every shot is rendered bare and taped.** Each strip on the page is a small cutting from the taped render laid over the bare one, so its light and shadow match exactly. Tape goes beside a flaw, never over it.
+- **The flaws are ones landlords bill for:** a scuff with a gouge to the plaster, an outlet with no cover (and the older paint it used to hide), and a black water stain left by a plant pot.
+- **Materials** are CC0 from Poly Haven: the `old_wooden_floor_01` and `painted_plaster_wall` textures and the `suburban_garden` sky. They are not in the repository; the script's header lists what it needs.
 
-## 8a. The apartment model
-
-**Line weight fix (26 Dec).** Blender multiplies the scene's line thickness by the line style's, so the first renders drew lines meant to be 3.5 px at about 12 px, and wide shots at about 21 px. The script now sets the weight once: 6 px in portrait and 5 px in landscape. All five rooms were rendered again. The living room is the sample room; the others are kept as small pictures for the room list.
-
-Decision (28 Nov): rebuild on `scripts/blender/apartment.py`, improve it, and draw it in the site's own style so it can't pass for stock 3D.
-
-What the current script is: a generic one-bedroom built from boxes (sofa, TV, plant, rug), a white card-model look with grey furniture, a soft sun, low cut-away walls, and one isometric camera. The units, the per-room floor and anchor naming, and the GLB export are worth keeping. The layout, furniture and lighting are not.
-
-**A real student unit.** Unit 2 becomes the second floor of a New England triple-decker, a house type common in New England cities and college towns:
-
-- a long floor plan: the front parlor with the three-sided bay window over the street, a hallway, three bedrooms (three names on one joint lease), one bathroom, and the kitchen at the back with the door to the stacked rear porch
-- old-house parts students actually meet: cast-iron radiators under double-hung windows, tall baseboards, strip oak floors, a pedestal sink and subway tile, a laminate counter and an old gas range
-- a furnished student unit: the landlord's bed frames, desks and dressers in each bedroom, because those are on the deposit too. No tenant belongings; it is move-in day
-- the flaws are modelled on purpose and named: a scuffed hallway wall, nail holes in bedroom 2, cracked grout by the tub, a chipped counter edge, a stain on the parlor floor, a dented door frame, a hanging cabinet door, a missing outlet cover, and a ceiling water stain that needs the torn tape arrow
-
-**The site's style, in 3D:**
-
-- *One palette.* Every material uses a site token: wall `#FFFFFF`, concrete `#EBEBEB`, graphite `#5E5E5E`, ink `#0E0E0E`. Surfaces differ by value and by ink pattern (floor strips, tile joints, sash bars), never by hue. Pink never appears in a render: the tape is added live in the browser, so it can animate and so the only pink on screen is the renter's.
-- *Ink lines.* Line Art draws every edge in ink at a weight that comes out at the UI's 3 px border in the delivered image size.
-- *The UI's shadow.* One sharp sun, placed so every shadow falls down and to the right at the same angle as the 6 px button shadow. Shading is flat: a lit tone and one shadow tone per material, no gradients. The room and the buttons look lit by the same light.
-- *Flaws as ink marks.* Scuffs, cracks and stains are drawn in Glaxnimate as ink and graphite marks and applied as decals, so they read at phone size and share the line quality of the 2D art.
-- *A phone's view.* Room stills use eye height (1.5 m), a 26 mm phone lens with straight verticals, and 4:5 and 16:9 crops. The date stamp and tape are added on the page.
-- *Night version.* Each room also renders with the dark tokens (walls `#1E1E1E`, lines `#F2F2F2`) for dark mode.
-
-**Outputs:**
-
-- per-room stills, light and dark, two crops, as AVIF with WebP fallback
-- `flaws.json`: each flaw's id, room, label, and position in every crop, from `world_to_camera_view`
-- the lease on the kitchen counter, closed and open
-- a rendered cutaway of the whole floor in the same style for the walkthrough's room picker and the punch list map, replacing the soft-lit dollhouse
-- one look-dev still of the parlor goes first. Every later render is checked against it by eye, with the familiar parts (the bay window, the radiator) kept in frame
-
-**Look-dev results (28 Nov).** `scripts/blender/unit2.py` builds the parlor; the marks come from `scripts/blender/marks/`. Renders take about 4 seconds each on the Mac. What the first passes taught:
-
-- Thin trim pieces get two outlines and turn solid black. Windows are one frame plus a meeting rail, radiator columns are drawn lines on one block, and there is no picture rail.
-- Only objects that sit in the room (the radiator, window stools) cast shadows. Shadows from walls, casings and rails crossed the floor as stray stripes.
-- Tape goes beside a flaw, never over it. A photo where the tape hides the stain proves nothing, and the blue-tape practice puts the strip on or next to the flaw so it stays visible.
-- Drawn lines need a color per theme. Dark mode uses graphite floor boards (white was too loud) and dark radiator grooves.
-- Shading has three tones per material: lit, a form tone where the surface faces away from the sun, and a cast-shadow tone where something blocks it. In light mode the cast shadow is solid ink, so a mantel or radiator gets the same heavy bottom-right edge as a UI button.
-- The sun travels along (0.5, 0.6, -0.5), so anything standing off a camera-facing wall throws its shadow down and to the right at 45 degrees, the 6 px by 6 px button offset.
-- The parlor got a decorative mantel, common in triple-decker parlors, because an empty room had nothing that showed the shadow clearly.
-- Holes and cast shadows stay darker than the walls in both themes. Dark mode can't use the UI's light shadow color in 3D, because a light shadow reads as a light source.
-- Glass is white (daylight) in light mode and near-black in dark mode.
-
-**All rooms (28 Nov).** `scripts/blender/unit2.py` now builds six shots as separate sets: parlor, hall with the front door, kitchen, a close-up of the lease on the kitchen counter, bathroom and bedroom 2. Each renders in both themes at 4:5 (62 degree lens) and 16:9 (80 degree lens), in about 40 seconds for all 24 frames. `flaws.json` holds every flaw (and the lease) with its position in each crop; every flaw is in frame in every crop. Lessons from this pass:
-
-- A sun frontal enough to give walls short, button-like shadows throws long shadows across floors. Only upright surfaces take cast shadows now; floors, counters and tabletops stay clean, which also matches the UI, where shadows fall on the page you face.
-- Large objects against a wall (the fridge) and door leaves don't cast shadows. Their shadows read as gaps or black slabs.
-- Doors seen edge-on in the hall are flush; panelled doors there turned into ink masses. The front door keeps its panels, deadbolt, chain and peephole.
-- Landscape frames use lighter lines (4.6 px at 1920) because they hold more of the room.
-
-The 2D kit is in `design/tape-walk/2d/`: six torn tape strips, the arrow tab, the landlord's charge slip, the tape icon and a tape strip sized for the wordmark. The wordmark itself stays live text in Archivo with the strip behind "Lookout", so it needs no outlined font. The whole-floor overview is a rendered cutaway (`floor` shot in `unit2.py`) rather than a GLB: the flat ink materials are shader nodes that don't survive a glTF export, and a transparent still in both themes keeps the look identical to the room shots. `flaws.json` holds each room's center for placing labels. Not done yet: flaw positions on the plan, which need each room's offset in the shared plan.
+The earlier ink-outline apartment (`unit2.py`, `scripts/blender/marks/`, `design/tape-walk/2d/`, `public/tour/`) is no longer used by any page.
 
 ## 9. Product changes
 
@@ -295,7 +201,7 @@ Parked until people using the short version ask for them: the signing-season lea
 
 | Step | Work | State |
 |---|---|---|
-| 1 | Apartment renders and tape art | done, lines fixed 26 Dec |
+| 1 | The room, rendered as a photo | done 26 Dec, replacing the ink drawings |
 | 2 | Colors, fonts, tape and buttons | done |
 | 3 | One-room home page | built 26 Dec, on the topic branch |
 | 4 | Room list and room pages: camera, tape on the photo, next room | next |
@@ -307,11 +213,11 @@ Parked until people using the short version ask for them: the signing-season lea
 ## 11. Genericness check
 
 - The home page is one room you can touch. No navbar, stacked sections or feature cards.
-- Thick ink lines are the apartment, pink is only ever the renter's tape, and a button's shadow collapsing is tape being pressed flat.
+- The headline is on the wall of the apartment, and the only accent on the page is the renter's tape.
 
 ## Decisions
 
-1. **Apartment script** (28 Nov): reuse `scripts/blender/apartment.py`, improve it, and match the site's art style (section 8a).
+1. **Look** (26 Dec): a photographic room replaces the ink-outline apartment chosen on 28 Nov.
 2. **Mark** (28 Nov): the tape wordmark replaces the watchtower. The home page uses it now; the other pages follow in steps 4 to 6.
 3. **Lease pages** (28 Nov): clause pages stay private until legal-aid review. Parked on 26 Dec.
 4. **Scope** (26 Dec): one sample room, then the camera. Everything else waits or gets its own page.
