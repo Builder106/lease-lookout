@@ -1,25 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { TOUR_ROOMS, tourRoom } from './tour';
+import { SAMPLE_FLAWS } from './sample-room';
 
-describe('tour', () => {
-  it('has copy and at least one visible flaw for every room', () => {
-    for (const r of TOUR_ROOMS) {
-      const t = tourRoom(r.slug)!;
-      expect(t.copy.title.length).toBeGreaterThan(0);
-      expect(t.flaws.portrait.length).toBeGreaterThan(0);
-      for (const f of t.flaws.portrait) {
-        expect(f.x).toBeGreaterThanOrEqual(0);
-        expect(f.x).toBeLessThanOrEqual(1);
-        expect(f.note.length).toBeLessThan(24);
-      }
+describe('sample room', () => {
+  it('has three flaws, each with a short note and tape inside the photo', () => {
+    expect(SAMPLE_FLAWS.map((f) => f.note)).toEqual(['scuff', 'stain', 'no cover']);
+    for (const f of SAMPLE_FLAWS) {
+      expect(f.label.length).toBeGreaterThan(0);
+      expect(f.x).toBeGreaterThan(0);
+      expect(f.x).toBeLessThan(1);
+      expect(f.top).toBeGreaterThan(0);
+      expect(f.top).toBeLessThan(1);
     }
-  });
-
-  it('links each room to the next and ends at the door', () => {
-    expect(tourRoom('kitchen')!.next?.slug).toBe('bathroom');
-    expect(tourRoom('door')!.next).toBeUndefined();
-    expect(tourRoom('lease')).toBeUndefined();
-    expect(tourRoom('nope')).toBeUndefined();
   });
 });

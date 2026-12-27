@@ -1,51 +1,57 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import Link from 'next/link';
 
-import { RoomStrip } from '@/components/tape/RoomStrip';
-import { TapeLink } from '@/components/tape/TapeButton';
-import { TapePhoto } from '@/components/tape/TapePhoto';
-import { TOUR_ROOMS, tourRoom } from '@/lib/tour';
+import { InviteForm } from '@/components/InviteForm';
+import { SAMPLE_FLAWS } from '@/lib/sample-room';
 
-export function generateStaticParams() {
-  return TOUR_ROOMS.map((r) => ({ room: r.slug }));
-}
+import { TapeLink } from './TapeButton';
+import { TapePhoto } from './TapePhoto';
+import { TapeWordmark } from './TapeWordmark';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ room: string }>;
-}): Promise<Metadata> {
-  const tour = tourRoom((await params).room);
-  return tour ? { title: `${tour.room.label}: the tape walk`, description: tour.copy.body } : {};
-}
+const SOURCE_URL = 'https://github.com/Builder106/lease-lookout';
 
-export default async function TourRoom({ params }: { params: Promise<{ room: string }> }) {
-  const tour = tourRoom((await params).room);
-  if (!tour) notFound();
-  const { room, copy, flaws, next } = tour;
+/** The logged-out home page: one sample room to try the tape on, then the renter's own walk. */
+export function TapeHome() {
   return (
-    <main className="tape-tour">
-      <RoomStrip current={room.slug} />
-      <div className="tape-tour__body">
-        <TapePhoto
-          shot={room.shot}
-          alt={`Sample ${room.label.toLowerCase()}, drawn in ink, with ${flaws.portrait.length} things to tape.`}
-          flaws={flaws.portrait}
-        />
-        <div className="tape-tour__text">
-          <h1 className="tape-display">{copy.title}</h1>
-          <p>{copy.body}</p>
-          <p className="tape-tour__actions">
-            <TapeLink href="/walkthrough">Start your walk</TapeLink>
-            {next ? (
-              <TapeLink href={next.href} look="plain">
-                Next: {next.label}
-              </TapeLink>
-            ) : null}
+    <div className="tape-home">
+      <header className="tape-home__top">
+        <Link href="/" aria-label="LeaseLookout home">
+          <TapeWordmark />
+        </Link>
+        <Link href="/login">Sign in</Link>
+      </header>
+      <main className="tape-home__body">
+        <div className="tape-home__text">
+          <h1 className="tape-display">Tape every scuff before your boxes come in.</h1>
+          <p>
+            Take a dated photo of whatever is already worn or broken. If your landlord bills you for
+            it when you leave, you can show it was there first.
           </p>
-          <p className="tape-tour__fine">Not a lawyer. Your photos stay on your phone.</p>
+          <TapeLink href="/walkthrough">Start in your own place</TapeLink>
+          <p className="tape-home__fine">No account needed. We never store your photos.</p>
         </div>
-      </div>
-    </main>
+        <TapePhoto
+          src="/tour/parlor-4x5"
+          alt="Drawing of an empty living room with a fireplace, a bay window and a radiator. The wall has a scuff, the floor has a stain and one outlet has no cover."
+          flaws={SAMPLE_FLAWS}
+          pretaped="parlor-scuff"
+        />
+      </main>
+      <footer className="tape-home__foot">
+        <details>
+          <summary>Have a Connecticut lease to check?</summary>
+          <p>The lease check is invite-only for now. Leave your email to ask for access.</p>
+          <InviteForm />
+        </details>
+        <p>LeaseLookout is not a law firm, and this is not legal advice.</p>
+        <ul>
+          <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
+          <li>
+            <a href={SOURCE_URL}>Source code</a>
+          </li>
+        </ul>
+      </footer>
+    </div>
   );
 }

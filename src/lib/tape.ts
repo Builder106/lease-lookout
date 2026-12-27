@@ -1,4 +1,4 @@
-/** The tape walk's shared pieces: torn tape shapes, a stable tilt per label, and the rooms. */
+/** The tape walk's shared pieces: torn tape shapes and a stable tilt per label. */
 
 export const TAPE_STRIPS = [
   {
@@ -52,21 +52,3 @@ export function tapeAngle(seed: string, max = 5): number {
   const steps = max * 4 + 1;
   return ((hashSeed(`${seed}:angle`) % steps) - max * 2) / 2;
 }
-
-export type Room = {
-  slug: string;
-  label: string;
-  href: string;
-  /** The render this room uses, named as in scripts/blender/unit2.py. */
-  shot: 'lease' | 'kitchen' | 'bathroom' | 'bedroom' | 'parlor' | 'hall';
-};
-
-/** In the order a visitor walks: the lease on the counter, then the rooms, then the door. */
-export const ROOMS: readonly Room[] = [
-  { slug: 'lease', label: 'Lease', href: '/lease', shot: 'lease' },
-  { slug: 'kitchen', label: 'Kitchen', href: '/tour/kitchen', shot: 'kitchen' },
-  { slug: 'bathroom', label: 'Bath', href: '/tour/bathroom', shot: 'bathroom' },
-  { slug: 'bedroom', label: 'Bedroom', href: '/tour/bedroom', shot: 'bedroom' },
-  { slug: 'living-room', label: 'Living room', href: '/tour/living-room', shot: 'parlor' },
-  { slug: 'door', label: 'Door', href: '/tour/door', shot: 'hall' },
-];

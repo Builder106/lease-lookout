@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ROOMS, TAPE_STRIPS, hashSeed, tapeAngle, tapeVariant } from './tape';
+import { TAPE_STRIPS, hashSeed, tapeAngle, tapeVariant } from './tape';
 
 describe('tape', () => {
   it('gives a seed the same shape and tilt every time', () => {
@@ -25,11 +25,5 @@ describe('tape', () => {
       expect(Math.abs(tapeAngle(seed))).toBeLessThanOrEqual(5);
       expect(Math.abs(tapeAngle(seed, 2))).toBeLessThanOrEqual(2);
     }
-  });
-
-  it('lists the lease first and the door last, with unique routes', () => {
-    expect(ROOMS[0].slug).toBe('lease');
-    expect(ROOMS[ROOMS.length - 1].slug).toBe('door');
-    expect(new Set(ROOMS.map((r) => r.href)).size).toBe(ROOMS.length);
   });
 });

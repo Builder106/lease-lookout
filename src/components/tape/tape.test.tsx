@@ -1,11 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ROOMS } from '@/lib/tape';
-
-import { RoomStrip } from './RoomStrip';
 import { Tape } from './Tape';
 import { TapeButton, TapeLink } from './TapeButton';
+import { TapeHome } from './TapeHome';
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -14,6 +12,8 @@ vi.mock('next/link', () => ({
     </a>
   ),
 }));
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe('Tape', () => {
   it('writes the note as real text and hides the strip from assistive tech', () => {
@@ -56,17 +56,26 @@ describe('TapeLink and TapeButton', () => {
   });
 });
 
-describe('RoomStrip', () => {
-  it('links every room and marks only the current one', () => {
-    const html = renderToStaticMarkup(<RoomStrip current="kitchen" />);
-    for (const room of ROOMS) {
-      expect(html).toContain(`href="${room.href}"`);
-    }
-    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(html).toContain('aria-label="Rooms"');
+describe('TapeHome', () => {
+  const html = renderToStaticMarkup(<TapeHome />);
+
+  it('has one headline and one button, which starts the real walk', () => {
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html.match(/tape-btn /g)).toHaveLength(1);
+    expect(html).toMatch(
+      /class="tape-btn[^"]*"[^>]*href="\/walkthrough"|href="\/walkthrough"[^>]*class="tape-btn/
+    );
   });
 
-  it('marks no room when none is current', () => {
-    expect(renderToStaticMarkup(<RoomStrip />)).not.toContain('aria-current');
+  it('starts with the scuff taped and two flaws left to tape', () => {
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(html.match(/aria-pressed="false"/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="Tape the stain on the floor"');
+  });
+
+  it('keeps the lease check invite and the legal note', () => {
+    expect(html).toContain('id="invite-email"');
+    expect(html).toContain('not legal advice');
+    expect(html).toContain('href="/privacy"');
   });
 });

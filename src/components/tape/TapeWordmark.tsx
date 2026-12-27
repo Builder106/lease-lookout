@@ -1,26 +1,10 @@
-import Link from 'next/link';
-
-import { ROOMS } from '@/lib/tape';
-
 import { Tape } from './Tape';
 
-/** The room tabs: strips of tape along the top. The current room's tape is pink. */
-export function RoomStrip({ current }: { current?: string }) {
+/** The name, with "Lookout" written on a strip of the renter's tape. */
+export function TapeWordmark() {
   return (
-    <nav aria-label="Rooms" className="tape-rooms">
-      <ul>
-        {ROOMS.map((room) => (
-          <li key={room.slug}>
-            <Link
-              href={room.href}
-              className="tape-tab"
-              aria-current={room.slug === current ? 'page' : undefined}
-            >
-              <Tape seed={room.slug}>{room.label}</Tape>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <span className="tape-wordmark">
+      Lease<Tape seed="leaselookout">Lookout</Tape>
+    </span>
   );
 }

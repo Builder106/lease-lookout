@@ -2,48 +2,69 @@
 
 import { useState } from 'react';
 
-import type { Flaw } from '@/lib/tour';
+import type { Flaw } from '@/lib/sample-room';
 
 import { Tape } from './Tape';
 
 /**
- * A room photo with its flaws. Tap a flaw and a strip of tape slaps on beside it.
- * Every flaw is a real button, so it works by keyboard too.
+ * A room photo with its flaws. Tap an outline and a strip of tape slaps on beside the
+ * flaw. Every outline is a real button, so it works by keyboard too.
  */
-export function TapePhoto({ shot, alt, flaws }: { shot: string; alt: string; flaws: Flaw[] }) {
-  const [taped, setTaped] = useState<Set<string>>(new Set());
-  const toggle = (id: string) =>
-    setTaped((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+export function TapePhoto({
+  src,
+  alt,
+  flaws,
+  pretaped,
+}: {
+  /** Path of the picture without its theme and extension. */
+  src: string;
+  alt: string;
+  flaws: Flaw[];
+  /** A flaw that starts with tape on it, to show what the outlines are for. */
+  pretaped: string;
+}) {
+  const [taped, setTaped] = useState<ReadonlySet<string>>(new Set([pretaped]));
+  const [touched, setTouched] = useState(false);
+
+  function toggle(id: string) {
+    const next = new Set(taped);
+    if (!next.delete(id)) next.add(id);
+    setTaped(next);
+    setTouched(true);
+  }
+
+  const left = flaws.length - taped.size;
   return (
     <figure className="tape-photo">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcSet={`/tour/${shot}-4x5-dark.jpg`} />
-        <img src={`/tour/${shot}-4x5-light.jpg`} alt={alt} width={1080} height={1350} />
-      </picture>
-      {flaws.map((f) => (
-        <button
-          key={f.id}
-          type="button"
-          className="tape-photo__spot"
-          style={{ left: `${f.x * 100}%`, top: `${f.y * 100}%` }}
-          aria-pressed={taped.has(f.id)}
-          aria-label={`${taped.has(f.id) ? 'Remove tape from' : 'Tape'} the ${f.label}`}
-          onClick={() => toggle(f.id)}
-        >
-          {taped.has(f.id) ? (
-            <Tape seed={f.id} className="tape--slap">
-              {f.note}
-            </Tape>
-          ) : null}
-        </button>
-      ))}
-      <figcaption>
-        {taped.size} of {flaws.length} taped. Sample apartment, rendered.
+      <div className="tape-photo__frame">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcSet={`${src}-dark.jpg`} />
+          <img src={`${src}-light.jpg`} alt={alt} width={1080} height={1350} fetchPriority="high" />
+        </picture>
+        {flaws.map((f) => {
+          const on = taped.has(f.id);
+          return (
+            <button
+              key={f.id}
+              type="button"
+              className="tape-spot"
+              data-edge={f.edge}
+              style={{ left: `${f.x * 100}%`, top: `${f.top * 100}%` }}
+              aria-pressed={on}
+              aria-label={`Tape the ${f.label}`}
+              onClick={() => toggle(f.id)}
+            >
+              <Tape seed={f.id} className={on && touched ? 'tape--slap' : undefined}>
+                {f.note}
+              </Tape>
+            </button>
+          );
+        })}
+      </div>
+      <figcaption aria-live="polite">
+        {left > 0
+          ? `Sample room. Tap the ${left === 1 ? 'last outline' : 'outlines'} to tape what else is wrong.`
+          : 'That is the whole job. Now do the same in each room of your place.'}
       </figcaption>
     </figure>
   );

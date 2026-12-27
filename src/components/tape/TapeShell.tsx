@@ -17,6 +17,7 @@ const marker = Shantell_Sans({
   display: 'swap',
 });
 
-export default function TapeLayout({ children }: { children: React.ReactNode }) {
+/** Fonts, colors and ground for every page in the tape design. */
+export function TapeShell({ children }: { children: React.ReactNode }) {
   return <div className={`tape-page ${archivo.variable} ${marker.variable}`}>{children}</div>;
 }

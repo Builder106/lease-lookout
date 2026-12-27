@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { SiteFooter, SiteHeader } from '@/components/Landing';
+import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 export const metadata: Metadata = {
   title: 'Privacy policy — LeaseLookout',
