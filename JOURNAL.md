@@ -2,6 +2,18 @@
 
 notes from building LeaseLookout (originally LeaseLocker), a connecticut and northeast tenant-rights tool.
 
+## 2026-12-27
+
+### nobody wants to photograph their walls on move-in day
+
+asked whether a renter would actually do the walkthrough and the answer was mostly no. it's homework on the worst day for homework, for a problem that might show up a year later, and a phone already dates your photos.
+
+so the redesign plan is about the other end now: your deposit is late, or they kept some of it, what do you do? a few questions in, one date and one next step out. no account, no AI.
+
+looked at what's already out there too. Suffolk's LIT Lab has a guided demand letter for Massachusetts and CTLawHelp has a sample one for Connecticut, plus a pile of small letter apps. so no letter from us, we send people to the good ones. what might be missing is the bit before the letter, like connecticut's 15-day clock not starting until the landlord has your new address in writing.
+
+"might" is doing a lot of work there :/ nobody has talked to a renter yet, so nothing gets built until five interviews are done. the plan says what would make us stop.
+
 ## 2026-12-26
 
 ### threw out the ink drawings, the page is a room now
