@@ -1,23 +1,19 @@
-/* The tape walk. Pink is the renter's tape, ink is the landlord's paper, and every
- * thick line or hard shadow stands for something physical in the apartment. */
+/* The tape walk. The picture carries the look: a real room, real light, real tape.
+ * Everything set over it stays plain. Tape is the only pink thing on the page. */
 
 :root {
-  --tape-wall: #ffffff;
-  --tape-ink: #0e0e0e;
-  --tape-pink: #ff2e88;
-  --tape-concrete: #ebebeb;
-  --tape-graphite: #5e5e5e;
-  --tape-line: 3px;
-  --tape-shadow: 6px;
+  --tape-ground: #ffffff;
+  --tape-ink: #14201a;
+  --tape-soft: #4c5a52;
+  --tape-pink: #e3135f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --tape-wall: #111111;
-    --tape-ink: #f2f2f2;
-    --tape-pink: #ff4d9e;
-    --tape-concrete: #1e1e1e;
-    --tape-graphite: #a8a8a8;
+    --tape-ground: #0f1714;
+    --tape-ink: #f1f6f2;
+    --tape-soft: #a9b8b0;
+    --tape-pink: #ff4d8d;
   }
 }
 
@@ -26,252 +22,303 @@
   position: relative;
   z-index: 0;
   min-height: 100vh;
-  background: var(--tape-wall);
+  background: var(--tape-ground);
   color: var(--tape-ink);
   font-family: var(--font-archivo), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
 
-/* Headlines: wide, heavy, tight. */
-.tape-display {
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: 'wdth' 125;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-}
-
-/* A strip of tape with a note written on it. */
+/* A strip of tape, photographed. The torn ends keep their shape at any length. */
 .tape {
-  --tape-fill: var(--tape-pink);
-  position: relative;
   display: inline-block;
-  transform: rotate(var(--tape-angle, 0deg));
-}
-.tape__strip {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: var(--tape-fill);
-  fill-opacity: 0.92;
-  filter: drop-shadow(3px 3px 0 var(--tape-ink));
-  transition: filter 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.tape__note {
-  position: relative;
-  padding: 0.4rem 1.1rem;
-  color: #0e0e0e;
+  padding: 0.3em 0.75em 0.35em;
+  border: solid transparent;
+  border-width: 0 0.55em;
+  border-image: url('/room/strip.webp') 0 22 fill / 0 0.55em stretch;
+  color: #14060c;
   font-family: var(--font-marker), 'Comic Sans MS', cursive;
   font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1.1;
-  white-space: nowrap;
+  line-height: 1.15;
+  filter: drop-shadow(0 1px 1px rgb(10 20 14 / 0.35));
+  transform: rotate(var(--tape-angle, 0deg));
 }
-
-/* Buttons: pressing one moves it into its shadow, like smoothing tape flat. */
-.tape-btn {
-  display: inline-block;
-  padding: 0.85rem 1.4rem;
-  border: var(--tape-line) solid var(--tape-ink);
-  box-shadow: var(--tape-shadow) var(--tape-shadow) 0 var(--tape-ink);
-  color: #0e0e0e;
-  font-weight: 800;
-  font-stretch: 112%;
-  font-variation-settings: 'wdth' 112;
-  line-height: 1.1;
+.tape-link {
+  --tape-angle: -0.8deg;
+  padding: 0.6em 1em 0.65em;
+  font-size: 1.375rem;
   text-decoration: none;
-  cursor: pointer;
   transition:
-    transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.tape-btn--pink {
-  background: var(--tape-pink);
+/* Hovering lifts the strip off the wall; pressing smooths it flat. */
+.tape-link:hover {
+  transform: rotate(-1.6deg) translateY(-3px);
+  filter: drop-shadow(0 7px 6px rgb(10 20 14 / 0.35));
 }
-.tape-btn--plain {
-  background: var(--tape-wall);
-  color: var(--tape-ink);
-}
-.tape-btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 4px 4px 0 var(--tape-ink);
-}
-.tape-btn:active {
-  transform: translate(var(--tape-shadow), var(--tape-shadow));
-  box-shadow: 0 0 0 var(--tape-ink);
+.tape-link:active {
+  transform: rotate(-0.8deg);
+  filter: drop-shadow(0 0 1px rgb(10 20 14 / 0.4));
 }
 
 .tape-page :is(a, button, summary):focus-visible {
-  outline: var(--tape-line) solid var(--tape-ink);
+  outline: 3px solid var(--tape-ink);
   outline-offset: 4px;
 }
 
 .tape-wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
-  font-weight: 900;
+  gap: 0.2rem;
+  font-weight: 750;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
-.tape-wordmark .tape__note {
-  padding: 0.25rem 0.7rem;
+.tape-wordmark .tape {
+  padding: 0.18em 0.15em 0.22em;
   font: inherit;
+  letter-spacing: inherit;
 }
 
-/* Home: one room beside one sentence and one button. */
-.tape-home {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  max-width: 80rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
+/* Home: the room is the first screen. */
+.room {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  /* Tall enough to keep the window below the top bar, short enough for one screen. */
+  --h: max(36rem, min(85vw, max(100svh - 4rem, min(56.25vw, 100svh))));
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
 }
-.tape-home__top {
+/* Covers the hero like object-fit would, but as a real box, so the tape stays on its flaw.
+ * On narrow screens it slides toward the window side, where the flaws are. */
+.room__shot {
+  position: absolute;
+  bottom: 0;
+  left: 72%;
+  width: max(100%, calc(var(--h) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  translate: -72% 0;
+}
+.room__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.room__top {
+  position: absolute;
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1rem;
+  padding: 1.25rem var(--gutter);
 }
-.tape-home__top a {
+.room__top a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
 }
-.tape-home a:not(.tape-btn):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.room__top a:last-child {
+  font-weight: 600;
 }
-.tape-home__body {
-  display: grid;
-  flex: 1;
-  gap: 2rem;
-  align-items: center;
-  padding-block: 0.5rem 3rem;
-}
-.tape-home__text h1 {
-  font-size: clamp(2.25rem, 10vw, 3.25rem);
-  line-height: 0.95;
-}
-.tape-home__text p {
-  max-width: 40ch;
-  margin-block: 1.25rem 1.5rem;
-}
-.tape-home__text .tape-home__fine {
-  margin-block: 1.5rem 0;
-}
-.tape-home__fine,
-.tape-home__foot,
-.tape-photo figcaption {
-  color: var(--tape-graphite);
-  font-size: 0.875rem;
-}
-@media (min-width: 900px) {
-  .tape-home__body {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(2rem, 5vw, 5rem);
-  }
-  .tape-home__text h1 {
-    font-size: clamp(2.5rem, 4.3vw, 3.9rem);
-  }
-  .tape-photo {
-    width: min(42vw, calc((100vh - 9.5rem) * 0.8));
-    min-width: 22rem;
-  }
-}
-.tape-home__foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  align-items: flex-start;
-  padding-block: 1.5rem 2rem;
-  border-top: var(--tape-line) solid var(--tape-ink);
-}
-.tape-home__foot details {
-  flex: 1 1 18rem;
-}
-/* 44 px tall without moving the text off the first line. */
-.tape-home__foot :is(summary, a) {
-  padding-block: 0.75rem;
-  margin-block: -0.75rem;
-}
-.tape-home__foot summary {
-  color: var(--tape-ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-.tape-home__foot details p {
-  margin-block: 1.25rem 0.75rem;
-}
-.tape-home__foot ul {
-  display: flex;
-  gap: 1.5rem;
-}
-
-/* The photo, framed like everything else. */
-.tape-photo {
-  margin: 0;
-}
-.tape-photo__frame {
-  position: relative;
-  border: var(--tape-line) solid var(--tape-ink);
-  box-shadow: var(--tape-shadow) var(--tape-shadow) 0 var(--tape-ink);
-}
-.tape-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.tape-photo figcaption {
-  min-height: 3em;
-  margin-top: 1rem;
-}
-
-/* A place for tape. Empty, it is a dashed outline of the strip; pressed, the tape is on.
- * The padding above it makes the target at least 44 px tall. */
-.tape-spot {
+.room__text {
   position: absolute;
-  padding: 1.25rem 0.35rem 0;
-  translate: -50% -100%;
+  top: 17%;
+  left: var(--gutter);
+  width: min(46%, 39rem);
+}
+.room__text h1 {
+  font-weight: 720;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.room__text p {
+  max-width: 38ch;
+  margin-block: 1.4rem 1.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.room__hint {
+  position: absolute;
+  bottom: 1.25rem;
+  left: var(--gutter);
+  max-width: min(34ch, 30vw);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-shadow:
+    0 0 2px rgb(30 14 4 / 0.9),
+    0 1px 10px rgb(30 14 4 / 0.9);
+}
+
+/* A place for tape. Empty, it is a dashed outline of the strip; pressed, the tape is on. */
+.room__spot {
+  position: absolute;
+  top: var(--wide-top);
+  left: var(--wide-left);
+  width: var(--wide-width);
+  height: var(--wide-height);
   border: 0;
   background: none;
   cursor: pointer;
 }
-@media (max-width: 599px) {
-  .tape-spot .tape__note {
-    padding-inline: 0.7rem;
-    font-size: 0.85rem;
+/* The tape itself. */
+.room__spot::before {
+  position: absolute;
+  inset: 0;
+  background: var(--wide-light) center / 100% 100% no-repeat;
+  content: '';
+  transition:
+    opacity 0.12s,
+    transform 0.32s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.room__spot[aria-pressed='false']::before {
+  transform: scale(1.3) rotate(4deg);
+  opacity: 0;
+}
+/* The outline, and a target at least 44 px tall. */
+.room__spot::after {
+  position: absolute;
+  inset: var(--wide-inset);
+  border: 2px dashed #ffffff;
+  background: rgb(227 19 95 / 0.3);
+  content: '';
+  rotate: var(--wide-tilt);
+  opacity: 0;
+  transition: background 0.2s;
+}
+.room__spot[aria-pressed='false']::after {
+  opacity: 1;
+}
+.room__spot[aria-pressed='false']:hover::after {
+  background: rgb(227 19 95 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  .room__spot::before {
+    background-image: var(--wide-dark);
   }
 }
-.tape-spot[data-edge='right'] {
-  translate: -82% -100%;
-}
-.tape-spot[aria-pressed='false'] .tape__strip {
-  fill: var(--tape-wall);
-  fill-opacity: 0.85;
-  stroke: var(--tape-pink);
-  stroke-width: 3;
-  stroke-dasharray: 7 5;
-  filter: none;
-  vector-effect: non-scaling-stroke;
-}
-.tape-spot[aria-pressed='false'] .tape__note {
-  color: transparent;
-}
-.tape-spot[aria-pressed='false']:hover .tape__strip {
-  fill: var(--tape-pink);
-  fill-opacity: 0.35;
-}
-.tape--slap {
-  animation: tape-slap 0.28s cubic-bezier(0.34, 1.6, 0.64, 1);
-}
-@keyframes tape-slap {
-  from {
-    scale: 1.35;
-    opacity: 0;
+
+@media (max-width: 699px) {
+  .room {
+    --h: max(100svh, 205vw);
   }
+  .room__shot {
+    left: 50%;
+    width: max(100%, calc(var(--h) * 1161 / 2430));
+    aspect-ratio: 1161 / 2430;
+    translate: -50% 0;
+  }
+  .room__top {
+    padding-block: 0.75rem;
+  }
+  .room__text {
+    position: static;
+    width: auto;
+  }
+  .room__text h1,
+  .room__text p {
+    position: relative;
+    top: 4.5rem;
+    margin-inline: var(--gutter);
+  }
+  .room__text p {
+    max-width: calc(86vw - var(--gutter));
+  }
+  .room__text h1 {
+    font-size: clamp(2.125rem, 9.6vw, 3.25rem);
+  }
+  .room__text p {
+    margin-block: 0.75rem 0;
+    font-size: clamp(0.9375rem, 4.1vw, 1.125rem);
+    line-height: 1.4;
+  }
+  .room__text .tape-link {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 1.5rem;
+    left: var(--gutter);
+    padding-inline: 0.25em;
+    font-size: clamp(1.125rem, 5.6vw, 1.5rem);
+    text-align: center;
+  }
+  /* No room for it here, but screen readers still hear it. */
+  .room__hint {
+    clip-path: inset(50%);
+  }
+  .room__spot {
+    top: var(--tall-top);
+    left: var(--tall-left);
+    width: var(--tall-width);
+    height: var(--tall-height);
+  }
+  .room__spot::before {
+    background-image: var(--tall-light);
+  }
+  .room__spot::after {
+    inset: var(--tall-inset);
+    rotate: var(--tall-tilt);
+  }
+}
+@media (max-width: 699px) and (prefers-color-scheme: dark) {
+  .room__spot::before {
+    background-image: var(--tall-dark);
+  }
+}
+
+.tape-home__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-start;
+  padding: 1.25rem clamp(1.25rem, 5vw, 5rem) 2rem;
+}
+.tape-home__promise {
+  font-weight: 600;
+}
+.tape-home__foot summary {
+  width: fit-content;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.tape-home__foot details p {
+  margin-block: 1rem 0.75rem;
+}
+/* The invite form is shared with older pages; here it drops their hard shadows. */
+.tape-home__foot form :is(#invite-email, button) {
+  border: 1.5px solid var(--tape-ink);
+  background: var(--tape-ground);
+  box-shadow: none;
+  color: var(--tape-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tape-home__foot form button {
+  background: var(--tape-ink);
+  color: var(--tape-ground);
+  font-weight: 600;
+}
+.tape-home__fine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  color: var(--tape-soft);
+  font-size: 0.875rem;
+}
+/* 44 px tall without moving the text off the line. */
+.tape-home__foot :is(summary, a) {
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
+}
+.tape-home :is(.room__top, .tape-home__fine) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }

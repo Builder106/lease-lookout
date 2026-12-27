@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Tape } from './Tape';
-import { TapeButton, TapeLink } from './TapeButton';
+import { TapeLink } from './TapeButton';
 import { TapeHome } from './TapeHome';
 
 vi.mock('next/link', () => ({
@@ -16,10 +16,9 @@ vi.mock('next/link', () => ({
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe('Tape', () => {
-  it('writes the note as real text and hides the strip from assistive tech', () => {
+  it('writes the word as real text with a steady tilt', () => {
     const html = renderToStaticMarkup(<Tape seed="scuff">scuff, already here</Tape>);
     expect(html).toContain('scuff, already here');
-    expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('--tape-angle');
   });
 
@@ -34,25 +33,15 @@ describe('Tape', () => {
   });
 });
 
-describe('TapeLink and TapeButton', () => {
-  it('renders a pink link by default and a plain one on request', () => {
-    expect(
-      renderToStaticMarkup(<TapeLink href="/walkthrough">Start your walk</TapeLink>)
-    ).toContain('tape-btn--pink');
-    expect(
-      renderToStaticMarkup(
-        <TapeLink href="/x" look="plain" className="wide">
-          Back
-        </TapeLink>
-      )
-    ).toContain('tape-btn--plain wide');
-  });
-
-  it('renders a button that does not submit forms unless asked', () => {
-    expect(renderToStaticMarkup(<TapeButton>Add tape</TapeButton>)).toContain('type="button"');
-    expect(renderToStaticMarkup(<TapeButton type="submit">Send</TapeButton>)).toContain(
-      'type="submit"'
+describe('TapeLink', () => {
+  it('is a plain link on a strip of tape', () => {
+    const html = renderToStaticMarkup(
+      <TapeLink href="/walkthrough" className="wide">
+        Start your walk
+      </TapeLink>
     );
+    expect(html).toContain('href="/walkthrough"');
+    expect(html).toContain('tape tape-link wide');
   });
 });
 
@@ -61,10 +50,8 @@ describe('TapeHome', () => {
 
   it('has one headline and one button, which starts the real walk', () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
-    expect(html.match(/tape-btn /g)).toHaveLength(1);
-    expect(html).toMatch(
-      /class="tape-btn[^"]*"[^>]*href="\/walkthrough"|href="\/walkthrough"[^>]*class="tape-btn/
-    );
+    expect(html.match(/tape-link/g)).toHaveLength(1);
+    expect(html).toContain('href="/walkthrough"');
   });
 
   it('starts with the scuff taped and two flaws left to tape', () => {

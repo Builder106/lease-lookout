@@ -1,71 +1,89 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 
-import type { Flaw } from '@/lib/sample-room';
+import type { Flaw, Spot } from '@/lib/sample-room';
 
-import { Tape } from './Tape';
+const place = (crop: 'wide' | 'tall', s: Spot, id: string) => ({
+  [`--${crop}-left`]: `${s.left}%`,
+  [`--${crop}-top`]: `${s.top}%`,
+  [`--${crop}-width`]: `${s.width}%`,
+  [`--${crop}-height`]: `${s.height}%`,
+  [`--${crop}-inset`]: `${s.inset}% 8.5%`,
+  [`--${crop}-tilt`]: `${s.tilt}deg`,
+  [`--${crop}-light`]: `url('/room/${crop}-light-${id}.webp')`,
+  [`--${crop}-dark`]: `url('/room/${crop}-dark-${id}.webp')`,
+});
+
+const TALL = '(max-width: 699px)';
+const DARK = '(prefers-color-scheme: dark)';
+const srcs = (name: string, small: number, full: number) =>
+  `/room/${name}-small.webp ${small}w, /room/${name}.webp ${full}w`;
 
 /**
- * A room photo with its flaws. Tap an outline and a strip of tape slaps on beside the
- * flaw. Every outline is a real button, so it works by keyboard too.
+ * The sample room, filling its parent, with a real button over each flaw. Pressing one
+ * lays down that strip of tape: a cutting from a second photo of the same room, so its
+ * light and shadow already match.
  */
 export function TapePhoto({
-  src,
   alt,
   flaws,
   pretaped,
 }: {
-  /** Path of the picture without its theme and extension. */
-  src: string;
   alt: string;
   flaws: Flaw[];
   /** A flaw that starts with tape on it, to show what the outlines are for. */
-  pretaped: string;
+  pretaped: Flaw['id'];
 }) {
   const [taped, setTaped] = useState<ReadonlySet<string>>(new Set([pretaped]));
-  const [touched, setTouched] = useState(false);
 
   function toggle(id: string) {
     const next = new Set(taped);
     if (!next.delete(id)) next.add(id);
     setTaped(next);
-    setTouched(true);
   }
 
   const left = flaws.length - taped.size;
   return (
-    <figure className="tape-photo">
-      <div className="tape-photo__frame">
+    <>
+      <div className="room__shot">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcSet={`${src}-dark.jpg`} />
-          <img src={`${src}-light.jpg`} alt={alt} width={1080} height={1350} fetchPriority="high" />
+          <source
+            media={`${TALL} and ${DARK}`}
+            srcSet={srcs('tall-dark', 780, 1161)}
+            sizes="100vw"
+          />
+          <source media={TALL} srcSet={srcs('tall-light', 780, 1161)} sizes="100vw" />
+          <source media={DARK} srcSet={srcs('wide-dark', 1600, 2592)} sizes="max(100vw, 160vh)" />
+          <img
+            src="/room/wide-light.webp"
+            srcSet={srcs('wide-light', 1600, 2592)}
+            sizes="max(100vw, 160vh)"
+            alt={alt}
+            width={2592}
+            height={1458}
+            fetchPriority="high"
+          />
         </picture>
-        {flaws.map((f) => {
-          const on = taped.has(f.id);
-          return (
-            <button
-              key={f.id}
-              type="button"
-              className="tape-spot"
-              data-edge={f.edge}
-              style={{ left: `${f.x * 100}%`, top: `${f.top * 100}%` }}
-              aria-pressed={on}
-              aria-label={`Tape the ${f.label}`}
-              onClick={() => toggle(f.id)}
-            >
-              <Tape seed={f.id} className={on && touched ? 'tape--slap' : undefined}>
-                {f.note}
-              </Tape>
-            </button>
-          );
-        })}
+        {flaws.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            className="room__spot"
+            style={
+              { ...place('wide', f.wide, f.id), ...place('tall', f.tall, f.id) } as CSSProperties
+            }
+            aria-pressed={taped.has(f.id)}
+            aria-label={`Tape the ${f.label}`}
+            onClick={() => toggle(f.id)}
+          />
+        ))}
       </div>
-      <figcaption aria-live="polite">
+      <p className="room__hint" aria-live="polite">
         {left > 0
-          ? `Sample room. Tap the ${left === 1 ? 'last outline' : 'outlines'} to tape what else is wrong.`
+          ? `This is a sample room. Tap the ${left === 1 ? 'last dashed outline' : 'dashed outlines'} to tape what else is wrong.`
           : 'That is the whole job. Now do the same in each room of your place.'}
-      </figcaption>
-    </figure>
+      </p>
+    </>
   );
 }

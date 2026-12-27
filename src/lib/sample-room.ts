@@ -1,27 +1,35 @@
-import flaws from './sample-room-flaws.json';
+import spots from './sample-room-spots.json';
+
+/** Where a strip of tape sits in the picture, in percent of its size. */
+export type Spot = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  /** Room above and below the strip inside this box, in percent. */
+  inset: number;
+  /** Degrees. */
+  tilt: number;
+};
 
 export type Flaw = {
-  id: string;
-  /** Full description, for screen readers. */
+  id: keyof typeof spots;
+  /** Full description, for screen readers. The tape itself carries a short note. */
   label: string;
-  /** What the renter writes on the tape. */
-  note: string;
-  /** Where the tape sits on the photo, 0 to 1. The bottom edge of the tape rests on `top`. */
-  x: number;
-  top: number;
-  /** Set when the flaw is close to the right edge, so the tape grows to the left. */
-  edge?: 'right';
+  /** One position for the wide picture and one for the tall picture phones get. */
+  wide: Spot;
+  tall: Spot;
 };
 
-/** `lift` clears the flaw itself: tape goes beside the damage, never over it. */
-const TAPE: Record<string, { note: string; lift: number; edge?: 'right' }> = {
-  'parlor-scuff': { note: 'scuff', lift: 0.015 },
-  'parlor-stain': { note: 'stain', lift: 0.035 },
-  'parlor-outlet': { note: 'no cover', lift: 0.03, edge: 'right' },
+const LABELS: Record<Flaw['id'], string> = {
+  scuff: 'scuff on the wall',
+  outlet: 'outlet with no cover',
+  stain: 'stain on the floor',
 };
 
-/** The living room's flaws, placed from the positions scripts/blender/unit2.py exports. */
-export const SAMPLE_FLAWS: Flaw[] = flaws.map((f) => {
-  const { note, lift, edge } = TAPE[f.id];
-  return { id: f.id, label: f.label, note, x: f.x, top: f.y - lift, edge };
-});
+/** The sample room's flaws, placed where scripts/blender/room.py put the tape. */
+export const SAMPLE_FLAWS: Flaw[] = (Object.keys(LABELS) as Flaw['id'][]).map((id) => ({
+  id,
+  label: LABELS[id],
+  ...spots[id],
+}));
